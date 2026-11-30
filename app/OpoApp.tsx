@@ -344,6 +344,7 @@ export default function OpoApp() {
   const [modeSelection, setModeSelection] = useState<{
     ids: string[];
     sourceCollectionId?: string;
+    initialFilter?: GradeFilter;
   } | null>(null);
   const chooseStudyMode = (ids: string[], sourceCollectionId?: string) =>
     setModeSelection({ ids: [...new Set(ids)], sourceCollectionId });
@@ -3135,7 +3136,9 @@ export default function OpoApp() {
               onMove={moveLibraryItems}
               onSave={setSaveReviewIds}
               onStart={startReview}
-              onChooseMode={chooseStudyMode}
+              onChooseMode={(ids, initialFilter) =>
+                setModeSelection({ ids, initialFilter })
+              }
               onRename={(id, name) =>
                 updateState((c) => ({
                   ...c,
@@ -4304,6 +4307,7 @@ export default function OpoApp() {
       )}
       {modeSelection && (
         <StudyModeSheet
+          initialFilter={modeSelection.initialFilter}
           cards={state.cards.filter((c) => modeSelection.ids.includes(c.id))}
           reviews={state.reviews}
           onClose={() => setModeSelection(null)}

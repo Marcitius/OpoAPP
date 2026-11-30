@@ -16,9 +16,11 @@ import { tablePercentages, type TablePercentage } from "../../lib/tables/model";
 export default function StudyModeSheet({
   cards,
   reviews,
+  initialFilter,
   onStart,
   onClose,
 }: {
+  initialFilter?: Filter;
   cards: Card[];
   reviews: Review[];
   onStart: (
@@ -34,7 +36,9 @@ export default function StudyModeSheet({
   );
   const words = cards.filter(isOrthographyCard);
   const [orthography, setOrthography] = useState(!ordinary.length);
-  const [filter, setFilter] = useState<Filter>(defaultGradeFilter);
+  const [filter, setFilter] = useState<Filter>(
+    initialFilter ?? defaultGradeFilter,
+  );
   const [tablePercentage, setTablePercentage] = useState<
     TablePercentage | undefined
   >(undefined);

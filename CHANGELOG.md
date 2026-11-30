@@ -1,3 +1,9 @@
+## 15.7.0 — 2026-11-26
+
+- Selección múltiple de categorías, con «Sin nota» independiente y un intervalo decimal inclusivo opcional. Funciona por media o última nota.
+- Acceso «Estudiar por nota» dentro de un tema y «Estudiar coincidencias» desde el filtro de Biblioteca; disponible también en «Estudiar selección».
+- La cola, el cálculo de las medias y las sesiones existentes no cambian. Pruebas de combinaciones, límites decimales, selección de rama y reanudación.
+
 ## 15.6.0 — 2026-11-24
 
 - Los suspensos con nota ya no vuelven después de dos o tres preguntas. El primer refuerzo exige entre 8 y 16 respuestas distintas según la selección; el segundo, cuatro más. Si falta separación o se acumulan tres fallos, la tarjeta queda pendiente hasta otra vuelta voluntaria o un repaso posterior.

@@ -199,9 +199,7 @@ test("Filtrar por media selecciona solo suspendidas y conserva Aprender, Aleator
   await nav(page, "Biblioteca");
   await page.getByRole("textbox", { name: "Buscar biblioteca" }).fill("");
   await page.getByText("Filtrar por nota", { exact: true }).click();
-  await page
-    .getByLabel("Filtrar por nota", { exact: true })
-    .selectOption("failed");
+  await page.getByRole("button", { name: "Suspendida", exact: true }).click();
   await expect(page.locator(".library-card-row")).toHaveCount(1);
   await page.getByRole("button", { name: "Seleccionar", exact: true }).click();
   await page.locator(".library-card-row .selection-check").click();
@@ -214,9 +212,9 @@ test("Filtrar por media selecciona solo suspendidas y conserva Aprender, Aleator
   });
   await expect(sheet.getByRole("button", { name: /Aleatorio/ })).toBeVisible();
   await expect(sheet.getByRole("button", { name: /Aprender/ })).toBeVisible();
-  await sheet
-    .getByLabel("Filtrar por nota", { exact: true })
-    .selectOption("failed");
+  await expect(
+    sheet.getByRole("button", { name: "Suspendida", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
   await sheet.getByRole("button", { name: /Peor nota primero/ }).click();
   expect(
     (await state(page)).settings.activeCardSession.items.map((i: any) => i.id),
@@ -500,18 +498,107 @@ test("Biblioteca agrupa las medias decimales en Suspendida, Suficiente, Notable 
   await nav(page, "Biblioteca");
   await page.getByText("Filtrar por nota", { exact: true }).click();
   for (const [group, mean] of [
-    ["failed", "4,5"],
-    ["sufficient", "6,5"],
-    ["notable", "8,5"],
-    ["outstanding", "9,5"],
+    ["Suspendida", "4,5"],
+    ["Suficiente", "6,5"],
+    ["Notable", "8,5"],
+    ["Sobresaliente", "9,5"],
   ]) {
-    await page
-      .getByLabel("Filtrar por nota", { exact: true })
-      .selectOption(group);
+    await page.getByRole("button", { name: "Sin filtro", exact: true }).click();
+    await page.getByRole("button", { name: group, exact: true }).click();
     await expect(page.locator(".library-card-row")).toHaveCount(1);
     await expect(page.locator(".library-card-row")).toContainText(
       "Media " + mean,
     );
   }
+  await page.getByRole("button", { name: "Sin filtro", exact: true }).click();
+  await page.getByRole("button", { name: "Suficiente", exact: true }).click();
+  await page.getByRole("button", { name: "Notable", exact: true }).click();
+  await expect(page.locator(".library-card-row")).toHaveCount(2);
+  await page
+    .getByRole("button", { name: "Estudiar coincidencias (2)", exact: true })
+    .click();
+  const sheet = page.getByRole("dialog", { name: "¿Cómo quieres estudiar?" });
+  await expect(
+    sheet.getByRole("button", { name: "Notable", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await sheet
+    .getByRole("button", { name: "Intervalo exacto", exact: true })
+    .click();
+  await sheet.getByLabel("Desde", { exact: true }).fill("9");
+  await sheet.getByLabel("Hasta", { exact: true }).fill("8.5");
+  await expect(sheet.getByRole("button", { name: /Aprender/ })).toBeDisabled();
+  await sheet.getByLabel("Desde", { exact: true }).fill("6.5");
+  await expect(sheet.getByRole("button", { name: /Aprender/ })).toBeEnabled();
   await noOverflow(page);
+  await sheet.getByRole("button", { name: /Aprender/ }).click();
+  await expect
+    .poll(async () =>
+      (await state(page)).settings.activeCardSession?.items
+        .map((i: any) => i.id)
+        .sort(),
+    )
+    .toEqual(["basic2", "vocab"]);
+});
+
+test("Estudiar por nota dentro de un tema incluye subtemas y conserva la combinación no consecutiva al reanudar", async ({
+  page,
+}) => {
+  await open(page, 360, 800);
+  await page.evaluate(async () => {
+    const qa = (window as any).__opogcQA,
+      s = qa.state(),
+      base = s.cards.find((c: any) => c.id === "basic1");
+    s.folders.push({ ...s.folders[0], id: "outside", name: "Otro tema" });
+    s.cards.push({ ...base, id: "outside-card", folderId: "outside" });
+    s.reviews = [
+      ["basic1", 2],
+      ["basic2", 6],
+      ["long", 8],
+      ["outside-card", 2],
+    ].map(([cardId, score], i) => ({
+      id: "case-" + i,
+      cardId,
+      score,
+      cardSessionId: "past",
+      scoreKind: "recall",
+      correct: Number(score) >= 5,
+      rating: Number(score) < 5 ? "again" : "good",
+      reviewedAt: new Date().toISOString(),
+    }));
+    await qa.receive(s);
+  });
+  await nav(page, "Biblioteca");
+  await page
+    .getByRole("button", {
+      name: "Entrar en Constitución Española",
+      exact: true,
+    })
+    .click();
+  await page
+    .getByRole("button", { name: "Estudiar por nota", exact: true })
+    .click();
+  const sheet = page.getByRole("dialog", { name: "¿Cómo quieres estudiar?" });
+  const failed = sheet.getByRole("button", { name: "Suspendida", exact: true });
+  await failed.click();
+  await failed.click();
+  await expect(sheet.getByRole("button", { name: /Aprender/ })).toBeDisabled();
+  await failed.click();
+  await sheet.getByRole("button", { name: "Notable", exact: true }).click();
+  await sheet.getByRole("button", { name: /Aprender/ }).click();
+  await expect(page.locator(".review-prompt")).toBeVisible();
+  const first = (await state(page)).settings.activeCardSession;
+  expect(first.items.map((i: any) => i.id).sort()).toEqual(["basic1", "long"]);
+  await page.getByRole("button", { name: "Salir", exact: true }).click();
+  await expect(page.locator(".review-v11")).toHaveCount(0);
+  await page.reload();
+  await page
+    .getByRole("button", { name: /Continuar sesión/ })
+    .first()
+    .click();
+  await expect(page.locator(".review-prompt")).toBeVisible();
+  const resumed = (await state(page)).settings.activeCardSession;
+  expect(resumed.id).toBe(first.id);
+  expect(resumed.items.map((i: any) => i.id)).toEqual(
+    first.items.map((i: any) => i.id),
+  );
 });

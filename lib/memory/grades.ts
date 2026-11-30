@@ -53,13 +53,16 @@ export interface GradeStats {
   lastAttemptAt: number;
 }
 export type GradeIndex = Map<string, GradeStats>;
+export type GradeBucket = ScoreGroup | "unrated";
 export interface GradeFilter {
+  groups?: GradeBucket[];
   kind:
     | "all"
     | "failed"
     | "sufficient"
     | "notable"
     | "outstanding"
+    | "groups"
     | "range"
     | "unrated";
   metric: "average" | "latest";
@@ -69,7 +72,7 @@ export interface GradeFilter {
 export const defaultGradeFilter: GradeFilter = {
   kind: "all",
   metric: "average",
-  min: 1,
+  min: 0,
   max: 10,
 };
 export const validScore = (score: unknown): score is number =>
@@ -189,6 +192,12 @@ export function filterByGrade(
   return cards.filter((c) => {
     if (c.type === "orthography") return filter.kind === "all";
     const value = gradeValue(index, c.id, filter.metric);
+    if (filter.kind === "groups")
+      return !!filter.groups?.includes(
+        value === null ? "unrated" : scoreGroup(value),
+      );
+    if (filter.kind === "range" && (!(filter.min >= 0) || !(filter.max <= 10)))
+      return false;
     return (
       filter.kind === "all" ||
       (filter.kind === "unrated"

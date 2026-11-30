@@ -3734,3 +3734,9 @@ select {
   font-size: 0.75rem;
   margin-top: 3px;
 }
+
+.grade-choices { display:flex; flex-wrap:wrap; gap:6px; }
+.grade-choices button { min-height:44px; padding:6px 12px; border:1px solid #84968c; border-radius:12px; background:#fff; color:#254337; font:inherit; }
+.grade-choices button[aria-pressed="true"] { background:#204e3b; color:#fff; border-color:#204e3b; font-weight:650; }
+.grade-choices button[aria-pressed="true"]::before { content:"✓" / ""; margin-right:4px; }
+.grade-filter .grade-range input { min-width:0; width:100%; min-height:44px; font-size:16px; }

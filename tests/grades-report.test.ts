@@ -622,3 +622,79 @@ test("Updated policy, category provenance and decimal mean survive daily JSON an
   assert.equal(report.gradingPolicy, "first-per-card-session-v2");
   assert.ok(!report.methodology.independentRecall.includes("12 hours"));
 });
+
+test("Every combination of grade groups is a union within the supplied selection, including real zero, independent from ungraded and orthography", () => {
+  const vals = [0, 4.99, 5, 6.99, 7, 8.99, 9, 10];
+  const cards = vals.map((_, i) => card(String(i)));
+  const index = gradeIndex(
+    vals.slice(1).map((v, i) => review("h" + i, v, t, String(i + 1))),
+  );
+  const zero = { ...index.get("1")!, average: 0, latestRecall: 0 };
+  index.set("0", zero);
+  const scope = [
+    ...cards,
+    card("unrated"),
+    { ...card("ortho"), type: "orthography" as const },
+  ];
+  for (let mask = 0; mask < 16; mask++) {
+    const groups = scoreGroups
+      .filter((_, i) => mask & (1 << i))
+      .map((g) => g.id);
+    const f = { ...defaultGradeFilter, kind: "groups" as const, groups };
+    const expected = cards
+      .filter((_, i) => mask & (1 << Math.floor(i / 2)))
+      .map((c) => c.id);
+    assert.deepEqual(
+      filterByGrade(scope, index, f).map((c) => c.id),
+      expected,
+    );
+    assert.deepEqual(
+      filterByGrade(scope, index, { ...f, groups: [...groups, "unrated"] }).map(
+        (c) => c.id,
+      ),
+      [...expected, "unrated"],
+    );
+  }
+  assert.deepEqual(filterByGrade(scope, index, defaultGradeFilter), scope);
+  assert.deepEqual(
+    filterByGrade(cards.slice(2, 4), index, {
+      ...defaultGradeFilter,
+      kind: "groups",
+      groups: ["failed", "sufficient"],
+    }),
+    cards.slice(2, 4),
+  );
+});
+test("Multiselect respects latest vs independent average; custom decimal range is inclusive and cannot start when invalid", () => {
+  const cards = [card("a"), card("b")];
+  const index = gradeIndex([
+    review("x", 2, t, "a"),
+    review("y", 9, t + 100, "a"),
+    review("z", 7, t, "b"),
+  ]);
+  const filter = {
+    ...defaultGradeFilter,
+    kind: "groups" as const,
+    groups: ["sufficient", "notable"] as ("sufficient" | "notable")[],
+  };
+  assert.deepEqual(filterByGrade(cards, index, filter), cards);
+  assert.deepEqual(
+    filterByGrade(cards, index, { ...filter, metric: "latest" }),
+    [cards[1]],
+  );
+  const range = {
+    ...defaultGradeFilter,
+    kind: "range" as const,
+    min: 5.5,
+    max: 7,
+  };
+  assert.deepEqual(filterByGrade(cards, index, range), cards);
+  for (const [min, max] of [
+    [7, 6],
+    [-1, 10],
+    [0, 11],
+    [NaN, 8],
+    [0, NaN],
+  ])
+    assert.deepEqual(filterByGrade(cards, index, { ...range, min, max }), []);
+});

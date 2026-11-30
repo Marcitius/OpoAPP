@@ -58,7 +58,7 @@ export default function LibraryBrowser({
   ) => Promise<boolean>;
   onSave: (ids: string[]) => void;
   onStart: (folder?: string, mode?: StudyMode, ids?: string[]) => void;
-  onChooseMode: (ids: string[]) => void;
+  onChooseMode: (ids: string[], filter?: Filter) => void;
   onRename: (id: string, name: string) => Promise<boolean>;
   selectionRequest: number;
 }) {
@@ -90,9 +90,15 @@ export default function LibraryBrowser({
       fs.length > 0 ||
       ns.length > 0 ||
       gradeFilter.kind !== "all",
-    scope = scopedCards(state, fs, ns),
-    shownCards = filtered
-      ? filterByGrade(scope, grades, gradeFilter).filter(
+    scope = scopedCards(
+      state,
+      gradeFilter.kind !== "all" && parent && !fs.length && !ns.length
+        ? [parent]
+        : fs,
+      ns,
+    ),
+    candidates = filtered
+      ? scope.filter(
           (c) =>
             (type === "all" || c.type === type) &&
             searchText(
@@ -100,8 +106,12 @@ export default function LibraryBrowser({
             ).includes(searchText(query)),
         )
       : orderedChildren(state.cards, parent, "folderId"),
+    shownCards =
+      gradeFilter.kind === "all"
+        ? candidates
+        : filterByGrade(candidates, grades, gradeFilter),
     shownFolders = filtered
-      ? query.trim() && type === "all"
+      ? query.trim() && type === "all" && gradeFilter.kind === "all"
         ? state.folders.filter((f) =>
             searchText(f.name).includes(searchText(query)),
           )
@@ -114,6 +124,11 @@ export default function LibraryBrowser({
         ...state.cards.filter((c) => carried.has(c.folderId)).map((c) => c.id),
       ]),
     ];
+  const selectedIds = new Set(selected);
+  const studyIds =
+    gradeFilter.kind === "all"
+      ? selected
+      : shownCards.filter((c) => selectedIds.has(c.id)).map((c) => c.id);
   const clear = () => {
     setFolders([]);
     setCards([]);
@@ -159,6 +174,20 @@ export default function LibraryBrowser({
       <details className="library-grade-filter">
         <summary>Filtrar por nota</summary>
         <GradeFilter value={gradeFilter} onChange={setGradeFilter} />
+        {gradeFilter.kind !== "all" && !select && (
+          <button
+            className="secondary-button"
+            disabled={!shownCards.length}
+            onClick={() =>
+              onChooseMode(
+                candidates.map((c) => c.id),
+                gradeFilter,
+              )
+            }
+          >
+            Estudiar coincidencias ({shownCards.length})
+          </button>
+        )}
       </details>
       <div className="library-filter-row">
         <label>
@@ -259,6 +288,15 @@ export default function LibraryBrowser({
               <button onClick={() => onStart(current.id, "learn")}>
                 Aprender este tema
               </button>
+              <button
+                onClick={() =>
+                  onChooseMode(
+                    cardsInFolderScope(state, current.id).map((c) => c.id),
+                  )
+                }
+              >
+                Estudiar por nota
+              </button>
               <button onClick={() => onStart(current.id, "recommended")}>
                 Repaso programado
               </button>
@@ -293,6 +331,11 @@ export default function LibraryBrowser({
           <button
             className="ux-link"
             onClick={() => {
+              if (gradeFilter.kind !== "all") {
+                setFolders([]);
+                setCards(shownCards.map((c) => c.id));
+                return;
+              }
               setFolders(
                 state.folders.filter((f) => !f.parentId).map((f) => f.id),
               );
@@ -323,29 +366,30 @@ export default function LibraryBrowser({
           </button>
           <button
             className="secondary-button"
-            disabled={!selected.length}
-            onClick={() => onChooseMode(selected)}
+            disabled={!studyIds.length}
+            onClick={() => onChooseMode(studyIds, gradeFilter)}
           >
             Estudiar selección
           </button>
-          {state.cards.some(
-            (c) => selected.includes(c.id) && isOrthographyCard(c),
-          ) && (
-            <button
-              className="secondary-button"
-              onClick={() =>
-                onChooseMode(
-                  state.cards
-                    .filter(
-                      (c) => selected.includes(c.id) && isOrthographyCard(c),
-                    )
-                    .map((c) => c.id),
-                )
-              }
-            >
-              Estudiar ortografía de la selección
-            </button>
-          )}
+          {gradeFilter.kind === "all" &&
+            state.cards.some(
+              (c) => selected.includes(c.id) && isOrthographyCard(c),
+            ) && (
+              <button
+                className="secondary-button"
+                onClick={() =>
+                  onChooseMode(
+                    state.cards
+                      .filter(
+                        (c) => selected.includes(c.id) && isOrthographyCard(c),
+                      )
+                      .map((c) => c.id),
+                  )
+                }
+              >
+                Estudiar ortografía de la selección
+              </button>
+            )}
           <button
             className="danger-button"
             disabled={!cards.length || folders.length > 0}

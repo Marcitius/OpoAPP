@@ -1,0 +1,23 @@
+{
+  "base": "15.6.0",
+  "version": "15.7.0",
+  "typecheck": "OK",
+  "build": "OK",
+  "npm test": {
+    "tests": 201,
+    "pass": 201,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "playwright": {
+    "specs": [
+      "grades-report.spec.ts",
+      "v131.spec.ts"
+    ],
+    "passed": 30,
+    "failed": 0,
+    "skipped": 0
+  },
+  "limits": "Validación local. No se ha desplegado ni probado en Safari físico ni contra el Supabase de producción."
+}

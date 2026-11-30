@@ -1,9 +1,5 @@
-OpoGC v15.6 — Repasos con distancia
-PARCHE SOBRE v15.5. Solo incluye archivos nuevos o modificados.
-
-1. Descomprime el ZIP y abre la carpeta actualizar.
-2. Copia SU CONTENIDO a la raíz de tu proyecto v15.5 (donde está package.json). Conserva rutas; sustituye los archivos coincidentes. No subas la carpeta actualizar como contenedor ni borres el proyecto.
-3. En Cloudflare Pages conserva el comando npm run build y el directorio de salida out. No hay cambios en dependencias, variables de entorno ni configuración de Supabase.
-4. Tras el despliegue, acepta la actualización de la app en cada dispositivo. Puedes continuar tus sesiones abiertas.
-
-No hay SQL ni archivos que eliminar. ARCHIVOS-DEL-PARCHE.json enumera los archivos entregados. README.md explica el nuevo orden y docs/RESULTADOS-V15.6.json documenta la validación real.
+OpoGC v15.7 — Estudiar por nota. Parche sobre v15.6.
+1. Descomprime el ZIP y abre actualizar.
+2. Copia SU CONTENIDO a la raíz del proyecto (donde está package.json), conservando las rutas y sustituyendo los archivos. No borres nada.
+3. Despliega como antes: Cloudflare Pages, npm run build, salida out. Acepta la actualización de la PWA.
+No hay SQL ni cambios en Supabase. README.md explica el nuevo filtro.

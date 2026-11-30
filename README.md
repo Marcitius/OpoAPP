@@ -1,3 +1,17 @@
+# OpoGC v15.7 — Estudiar por nota
+
+En **Biblioteca → entra en un tema → Estudiar por nota**, marca una o varias categorías y pulsa **Aprender** (u otro modo). Para estudiar una selección manual de tarjetas o ramas, usa **Estudiar selección** y los mismos controles. Puedes cambiar la media por la última nota de recuerdo.
+
+- Suspendida: menos de 5. Suficiente: desde 5 hasta menos de 7. Notable: desde 7 hasta menos de 9. Sobresaliente: desde 9 hasta 10.
+- Los grupos se suman, aunque no sean consecutivos. Seleccionar las cuatro categorías incluye todas las tarjetas calificadas. Marca **Sin nota** si también quieres tarjetas sin valorar; **Sin filtro** restablece la selección completa.
+- **Intervalo exacto** admite límites decimales de 0 a 10, ambos incluidos. Una combinación vacía o un intervalo inválido no permite iniciar el estudio.
+- También puedes usar **Filtrar por nota → Estudiar coincidencias** en Biblioteca. Desde un tema se incluyen sus subtemas; la sesión guarda los identificadores elegidos. Ortografía conserva su modo propio.
+- El filtro limita las candidatas. **Aprender** utiliza toda la selección; **Repasos pendientes** y **Más falladas** mantienen sus propios criterios adicionales.
+
+**Actualización desde v15.6:** copia el contenido de `actualizar/` del ZIP a la raíz del proyecto y sustituye los archivos coincidentes. En Cloudflare Pages conserva `npm run build` y la salida `out`. No requiere SQL, dependencias nuevas ni cambios en Supabase.
+
+---
+
 # OpoGC v15.6 — Repasos con distancia
 
 En las sesiones con nota, suspender una tarjeta la deja pendiente. Antes de que pueda volver, tienes que **responder otras tarjetas distintas**. El tiempo con la app abierta, saltar preguntas o consultar la cola no acorta la separación.
