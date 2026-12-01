@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import AppearanceMonitor from "../components/navigation/AppearanceMonitor";
+import { firstPaint } from "../components/navigation/appearance";
 import PwaManager from "../components/PwaManager";
 import "./globals.css";
 import "./account.css";
@@ -8,6 +10,7 @@ import "./card-editor.css";
 import "./table-cards.css";
 import "./study-tools.css";
 import "./card-context.css";
+import "./appearance.css";
 export const metadata: Metadata = {
   title: "OpoGC",
   description: "Organiza, estudia y repasa tu oposición",
@@ -18,7 +21,6 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
 };
 export const viewport: Viewport = {
-  themeColor: "#285943",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -26,9 +28,14 @@ export const viewport: Viewport = {
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es">
+    <html lang="es" suppressHydrationWarning>
+      <head>
+        <meta name="theme-color" content="#285943" suppressHydrationWarning />
+        <script dangerouslySetInnerHTML={{ __html: firstPaint }} />
+      </head>
       <body>
         {children}
+        <AppearanceMonitor />
         <PwaManager />
       </body>
     </html>

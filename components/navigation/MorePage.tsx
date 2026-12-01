@@ -1,4 +1,5 @@
 import packageInfo from "../../package.json";
+import AppearancePicker from "./AppearancePicker";
 import Icon from "../shared/Icon";
 import type { AppTab } from "./AppNavigation";
 export default function MorePage({
@@ -82,6 +83,7 @@ export default function MorePage({
           ))}
         </section>
       ))}
+      <AppearancePicker />
       <p className="ux-footnote">
         OpoGC v{packageInfo.version} · Notas e informe diario
         <br />

@@ -1,3 +1,4 @@
+import { addEvidence, createDayLookup, type Recurrence } from "./recurrence";
 import type { Card, Rating, Review } from "../study/legacy";
 
 // One first numeric evaluation per card and saved session. Reopening the same
@@ -43,6 +44,7 @@ export function scoreGroup(value: number): ScoreGroup {
 }
 export type ScoreKind = "recall" | "reinforcement";
 export interface GradeStats {
+  recurrence?: Recurrence;
   average: number | null;
   latestRecall: number | null;
   latest: number | null;
@@ -122,8 +124,9 @@ export function uniqueReviews(reviews: Review[]) {
 }
 export function gradeIndex(reviews: Review[]): GradeIndex {
   const result: GradeIndex = new Map();
+  const day = createDayLookup();
   for (const r of uniqueReviews(reviews)) {
-    const s = result.get(r.cardId) ?? {
+    const s: GradeStats = result.get(r.cardId) ?? {
       average: null,
       latestRecall: null,
       latest: null,
@@ -144,7 +147,10 @@ export function gradeIndex(reviews: Review[]): GradeIndex {
         ? !s.recallSessions.has(r.cardSessionId!)
         : r.scoreKind === "recall";
       if (hasSession) s.recallSessions.add(r.cardSessionId!);
-      if (first && r.learningContext !== "derived-guided") {
+      const independent = first && !r.learningContext;
+      if (r.learningContext !== "derived-guided")
+        s.recurrence = addEvidence(s.recurrence, day(at), r.score!, independent);
+      if (independent) {
         s.recallScores.push(r.score!);
         s.recallIds.add(r.id);
         s.recallCount++;
@@ -213,12 +219,14 @@ export function orderByGrade(
   cards: Card[],
   index: GradeIndex,
   metric: GradeFilter["metric"] = "average",
+  considerRecurrence = false,
 ) {
+  const weight = (c: Card) => considerRecurrence ? index.get(c.id)?.recurrence?.weight ?? 0 : 0;
   const rated = cards
     .filter((c) => gradeValue(index, c.id, metric) !== null)
     .sort(
       (a, b) =>
-        gradeValue(index, a.id, metric)! - gradeValue(index, b.id, metric)! ||
+        (gradeValue(index, a.id, metric)! - weight(a)) - (gradeValue(index, b.id, metric)! - weight(b)) ||
         gradeValue(index, a.id, metric === "average" ? "latest" : "average")! -
           gradeValue(index, b.id, metric === "average" ? "latest" : "average")!,
     );

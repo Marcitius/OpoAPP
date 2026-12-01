@@ -1,5 +1,11 @@
-OpoGC v15.7 — Estudiar por nota. Parche sobre v15.6.
-1. Descomprime el ZIP y abre actualizar.
-2. Copia SU CONTENIDO a la raíz del proyecto (donde está package.json), conservando las rutas y sustituyendo los archivos. No borres nada.
-3. Despliega como antes: Cloudflare Pages, npm run build, salida out. Acepta la actualización de la PWA.
-No hay SQL ni cambios en Supabase. README.md explica el nuevo filtro.
+OpoGC v15.9 — Aprender con refuerzo espaciado
+
+Parche acumulativo para una copia del proyecto v15.6, v15.7 o v15.8.
+No necesitas instalar primero la v15.8. No es una copia de seguridad JSON.
+
+1. Descomprime el ZIP. Abre la carpeta «actualizar».
+2. Copia SU CONTENIDO a la raíz del proyecto (donde está package.json). Conserva las subcarpetas y sustituye los archivos coincidentes. No borres el resto del proyecto.
+3. Si despliegas desde GitHub, sube los cambios a la rama que Cloudflare tiene conectada. Despliega como hasta ahora (en Pages: npm run build, directorio de salida out).
+4. Tras el despliegue, abre OpoGC y acepta la actualización de la PWA cuando se ofrezca. En Biblioteca, abre un tema y pulsa «Aprender este tema».
+
+No hay migraciones SQL, nuevas dependencias ni cambios de configuración en Supabase.

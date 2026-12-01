@@ -1,3 +1,15 @@
+## 15.9.0 — 2026-11-30
+
+- Aprender y la selección de repasos vencidos utilizan un indicador de fallos recurrentes derivado del historial numérico. Limita la influencia de repetir un fallo en un mismo día y pierde fuerza si mejora el primer recuerdo en días posteriores.
+- Suficiente en Aprender conserva el aprobado y puede dar lugar a una sola comprobación espaciada; si no cabe, no bloquea la sesión. La cola, el historial y la sesión reanudable distinguen esa práctica.
+- La revisión de una respuesta con fallos en varios días ofrece crear una tarjeta derivada de la parte difícil. No crea tarjetas automáticamente.
+- Sin cambios de esquema, fechas FSRS, regla de la media, Aleatorio ni En orden.
+
+## 15.8.0 — 2026-11-26
+
+- Selector de apariencia en Más: según el dispositivo, claro y oscuro. Preferencia local desde el primer pintado.
+- Paleta de noche para navegación, estudio, corrección, filtros, formularios, Material y Cuenta. Los PDF y las imágenes conservan sus colores. Sin cambios en datos, sincronización ni calificaciones.
+
 ## 15.7.0 — 2026-11-26
 
 - Selección múltiple de categorías, con «Sin nota» independiente y un intervalo decimal inclusivo opcional. Funciona por media o última nota.

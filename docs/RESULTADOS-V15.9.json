@@ -1,0 +1,17 @@
+{
+  "version": "15.9.0",
+  "typecheck": "Correcto",
+  "build": "Exportación estática correcta (out/)",
+  "npm test": {
+    "tests": 208,
+    "pass": 208,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "playwright": {
+    "flujo_principal": "Probado en Chromium a 390 × 844: prioridad por días de fallo, sugerencia de derivada, cancelación, comprobación tras 16 tarjetas distintas, salir/reabrir y guardar sin modificar la media ni FSRS.",
+    "regresion": "En la pasada ampliada el caso de Notas 360 × 800 falló al acceder al entorno de pruebas antes de su inicialización; no se certifica una pasada completa de toda la suite de interfaz."
+  },
+  "alcance": "Datos de prueba locales. Sin despliegue, consultas a cuentas reales de Supabase ni prueba en un iPhone físico."
+}

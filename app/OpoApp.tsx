@@ -117,6 +117,7 @@ import {
 import {
   capturePriorities,
   restorePriorities,
+  pendingCheck,
 } from "../lib/memory/reinforcement";
 import {
   orderedChildren,
@@ -213,6 +214,7 @@ import {
   saveSessionPresentation,
   restoredPresentation,
 } from "../lib/memory/checkpoint";
+import { suggestFocusedPractice } from "../lib/memory/recurrence";
 import { shareJson, orderedDueCards } from "../lib/memory/performance";
 import { readReviewDraft } from "../lib/memory/draft";
 import useSessionCheckpoint from "../components/review/useSessionCheckpoint";
@@ -1185,6 +1187,10 @@ export default function OpoApp() {
     () => fitPersonalMemoryModel(state?.cards ?? [], state?.reviews ?? []),
     [state?.reviews],
   );
+  const grades = useMemo(
+    () => gradeIndex(state?.reviews ?? []),
+    [state?.reviews],
+  );
   const dueCards = useMemo(
     () =>
       orderedDueCards(
@@ -1192,11 +1198,13 @@ export default function OpoApp() {
         state?.reviews ?? [],
         personalModel,
         new Date(),
+        grades,
       ),
     [
       state?.cards,
       state?.reviews,
       personalModel,
+      grades,
       Math.floor(sessionClock / 30000),
     ],
   );
@@ -1206,10 +1214,6 @@ export default function OpoApp() {
         (review) => localDateKey(new Date(review.reviewedAt)) === todayKey(),
       ) ?? [],
     [state?.reviews, localDateKey()],
-  );
-  const grades = useMemo(
-    () => gradeIndex(state?.reviews ?? []),
-    [state?.reviews],
   );
   const savedSessions = state ? savedCardSessions(state.settings) : [];
   const rawSavedSession = state
@@ -1608,7 +1612,7 @@ export default function OpoApp() {
     for (const id of orthographySession.groupIds) {
       const card = current.cards.find((c) => c.id === id),
         item = session.items.find((i) => i.id === id);
-      if (!card || !item || !["new", "reinforce"].includes(item.status))
+      if (!card || !item || (!["new", "reinforce"].includes(item.status) && !pendingCheck(item)))
         continue;
       const shouldBeMarked = card.orthographyIsCorrect === false,
         userMarked = selected.has(id),
@@ -1832,17 +1836,11 @@ export default function OpoApp() {
     const now = new Date();
     if (mode === "weakest")
       scope = weakestStudyCards(scope, current.reviews, personalModel);
+    const initialGrades =
+      current.reviews === state?.reviews ? grades : gradeIndex(current.reviews);
     let pool = mode === "random" ? shuffled(scope) : scope;
     if (mode === "recommended") {
-      const due = scope
-        .filter((c) => c.reviewCount > 0 && Date.parse(c.dueAt) <= +now)
-        .sort(
-          (a, b) =>
-            predictPersonalRecall(a, current.reviews, personalModel, now)
-              .probability -
-            predictPersonalRecall(b, current.reviews, personalModel, now)
-              .probability,
-        );
+      const due = orderedDueCards(scope, current.reviews, personalModel, now, initialGrades);
       const learning = due.filter(isLearning);
       const ordinary = due
         .filter((c) => !isLearning(c))
@@ -1866,10 +1864,8 @@ export default function OpoApp() {
         );
       pool = interleaveNewCards([...learning, ...ordinary, ...fresh]);
     }
-    const initialGrades =
-      current.reviews === state?.reviews ? grades : gradeIndex(current.reviews);
     if (mode === "grades" || mode === "learn" || mode === "recommended")
-      pool = orderByGrade(pool, initialGrades, scoreMetric);
+      pool = orderByGrade(pool, initialGrades, scoreMetric, mode !== "grades");
     if (!pool.length)
       return notify(
         mode === "weakest"
@@ -2116,7 +2112,7 @@ export default function OpoApp() {
     if (!matchesDisplayed(session)) return;
     const card = current.cards.find((c) => c.id === currentCard.id);
     const item = session.items.find((i) => i.id === card?.id);
-    if (!card || !item || !["new", "reinforce"].includes(item.status)) return;
+    if (!card || !item || (!["new", "reinforce"].includes(item.status) && !pendingCheck(item))) return;
     if (card.type === "table") {
       try {
         if (
@@ -2153,15 +2149,17 @@ export default function OpoApp() {
     const effective =
       tableEvaluation && score < 1 ? "again" : scoreRating(score);
     const guidedPractice = item.guidedPractice === true;
-    const kind = guidedPractice
+    const confirmationPractice = !guidedPractice && !!item.confirmation;
+    const practiceOnly = guidedPractice || confirmationPractice;
+    const kind = practiceOnly
       ? "reinforcement"
-      : scoreKind(card, gradeIndex(current.reviews), session.id);
+      : scoreKind(card, current.reviews === state?.reviews ? grades : gradeIndex(current.reviews), session.id);
     const reinforcement = kind === "reinforcement";
-    const scheduled = guidedPractice
+    const scheduled = practiceOnly
       ? card
       : applyFsrsReview(card, effective, now, reinforcement);
     const updated =
-      !guidedPractice &&
+      !practiceOnly &&
       !selfAccepted &&
       writtenEvaluation &&
       isWrittenCard(card)
@@ -2173,7 +2171,7 @@ export default function OpoApp() {
       rating: effective,
       score,
       scoreKind: kind,
-      ...(guidedPractice ? { learningContext: "derived-guided" as const } : {}),
+      ...(guidedPractice ? { learningContext: "derived-guided" as const } : confirmationPractice ? { learningContext: "sufficient-check" as const } : {}),
       scoreGroup: scoreGroup(score),
       scoreSource: selfAccepted
         ? "self-reviewed"
@@ -4037,6 +4035,9 @@ export default function OpoApp() {
             queueOpen={queueIsOpen}
             onNotes={() => openCardNotes(currentCard.id)}
             noteCount={cardNotes(state.settings, currentCard.id).length}
+            learnMode={savedCardSession?.mode === "learn"}
+            confirmationTurn={!currentQueueItem?.completed && savedCardSession?.items.find(i => i.id === currentCard.id)?.confirmation === "pending"}
+            suggestPractice={(savedCardSession?.mode === "learn" || savedCardSession?.mode === "recommended") && suggestFocusedPractice(grades.get(currentCard.id)?.recurrence)}
             onDerive={() => beginDerivedCard(currentCard.id)}
             onDelete={() => setDeleteTargetId(currentCard.id)}
             onConnections={
@@ -4127,7 +4128,9 @@ export default function OpoApp() {
             averageScore={grades.get(currentCard.id)?.average ?? null}
             latestScore={grades.get(currentCard.id)?.latestRecall ?? null}
             gradeHint={
-              savedCardSession?.items.find((i) => i.id === currentCard.id)
+              savedCardSession?.items.find(i => i.id === currentCard.id)?.confirmation
+                ? "Comprobación de práctica: no cambia tu media ni la fecha de repaso."
+                : savedCardSession?.items.find((i) => i.id === currentCard.id)
                 ?.guidedPractice
                 ? "Práctica guiada: no modifica tu media ni tu próximo repaso."
                 : sourceNeedsReview(currentCard, state.cards)

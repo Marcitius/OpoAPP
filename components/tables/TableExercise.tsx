@@ -51,7 +51,7 @@ export default function TableExercise({
   readOnly?: boolean;
   busy?: boolean;
   preview?: boolean;
-  render?: (content: ReactNode, controls: ReactNode) => ReactNode;
+  render?: (content: ReactNode, controls: ReactNode, reviewed: boolean) => ReactNode;
 }) {
   const [attempt, setAttempt] = useState(
     () =>
@@ -351,7 +351,7 @@ export default function TableExercise({
     </div>
   );
   return render ? (
-    render(content, controls)
+    render(content, controls, !!attempt.result || attempt.solutions)
   ) : (
     <>
       {content}

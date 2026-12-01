@@ -66,10 +66,11 @@ export default function TableReview(props: ReviewSessionProps) {
       onSkip={props.onNext}
       busy={props.busy}
       readOnly={props.completed}
-      render={(exercise, controls) => (
+      render={(exercise, controls, reviewed) => (
         <ReviewSessionView
           {...props}
           exerciseLabel="TABLA MUDA"
+          exerciseReviewed={reviewed}
           exercise={exercise}
           controls={
             props.completed ? undefined : (

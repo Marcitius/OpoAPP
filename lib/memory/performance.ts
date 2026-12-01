@@ -1,3 +1,4 @@
+import type { GradeIndex } from "./grades";
 import type { AppState, Card } from "../study/legacy";
 import {
   predictPersonalRecall,
@@ -38,6 +39,7 @@ export function orderedDueCards(
   reviews: AppState["reviews"],
   model: ReturnType<typeof fitPersonalMemoryModel>,
   now: Date,
+  grades?: GradeIndex,
 ) {
   return cards
     .filter(
@@ -50,6 +52,6 @@ export function orderedDueCards(
       card,
       probability: predictPersonalRecall(card, reviews, model, now).probability,
     }))
-    .sort((a, b) => a.probability - b.probability)
+    .sort((a, b) => (grades?.get(b.card.id)?.recurrence?.weight ?? 0) - (grades?.get(a.card.id)?.recurrence?.weight ?? 0) || a.probability - b.probability)
     .map((x) => x.card);
 }

@@ -1,4 +1,24 @@
-# OpoGC v15.7 — Estudiar por nota
+# OpoGC v15.9 — Aprender con refuerzo espaciado
+
+**Biblioteca → entra en un tema → Aprender este tema.** Si una tarjeta se te olvida en días diferentes, tendrá más prioridad al volver al tema que otra con la misma media que repetiste varias veces una tarde. Si después la recuerdas al primer intento, esa prioridad disminuye.
+
+- **Suspendida:** conserva la distancia mínima de la v15.6. Si una suspendida y una suficiente ya pueden volver, se elige primero la suspendida.
+- **Suficiente:** cuenta como aprobada. Solo en Aprender, puede volver una vez para comprobar el recuerdo, tras responder entre 16 y 32 tarjetas distintas. Si la selección no da para ello, no se fuerza. Un segundo suficiente o mejor termina esa tarjeta; un suspenso la devuelve al circuito de refuerzo.
+- **Notable o sobresaliente:** termina esa tarjeta en la sesión.
+
+El primer intento conserva su nota de recuerdo; la comprobación queda en el historial como práctica y no mueve la fecha FSRS. Por ejemplo, con 69 tarjetas, la primera suspendida espera como mínimo 14 tarjetas distintas y la suficiente espera al menos 28. Una pausa de cinco minutos no acorta la distancia.
+
+En **Repasos pendientes** el historial ayuda a elegir entre tarjetas que ya tocan. No adelanta fechas. Al revisar una respuesta que has fallado en varios días puedes pulsar **Practicar solo la parte que olvido** para crear una derivada. La sugerencia es opcional: tú eliges la pregunta y la respuesta. Aleatorio, En orden y el filtro explícito por nota mantienen sus criterios.
+
+**Instalación:** parche acumulativo sobre v15.6, v15.7 o v15.8. Copia el contenido de `actualizar/` a la raíz del proyecto y despliega con la configuración habitual. No se toca Supabase. Consulta `COMIENZA-AQUI.txt` y `docs/APRENDER-V15.9.md`.
+
+---
+
+## Novedades anteriores · OpoGC v15.8 — Apariencia
+
+En **Más → Apariencia** elige **Según el dispositivo** (predeterminado), **Claro** u **Oscuro**. En automático, un cambio del sistema se refleja incluso durante una sesión abierta, sin perder la tarjeta. La elección se conserva en este navegador o instalación de la PWA; no se guarda en la cuenta ni modifica el historial. El parche incluye el filtro por notas de v15.7 y sirve sobre v15.6 o v15.7.
+
+## Estudiar por nota
 
 En **Biblioteca → entra en un tema → Estudiar por nota**, marca una o varias categorías y pulsa **Aprender** (u otro modo). Para estudiar una selección manual de tarjetas o ramas, usa **Estudiar selección** y los mismos controles. Puedes cambiar la media por la última nota de recuerdo.
 

@@ -133,7 +133,7 @@ export type Card = {
 };
 
 export type Review = {
-  learningContext?: "derived-guided";
+  learningContext?: "derived-guided" | "sufficient-check";
   score?: number;
   scoreGroup?: import("../memory/grades").ScoreGroup;
   scoreSource?:

@@ -1,6 +1,8 @@
 import { validScore } from "./grades";
 import {
   automaticFailureLimit,
+  confirmationGap,
+  pendingCheck,
   comparePending,
   failureGap,
   nextScoredItem,
@@ -16,6 +18,8 @@ import type {
 } from "../study/legacy";
 
 export interface SessionItem {
+  // Remains approved until a check is actually failed. "done" prevents a second check.
+  confirmation?: "pending" | "done";
   guidedPractice?: boolean;
   tablePercentage?: import("../tables/model").TablePercentage;
   lastScore?: number;
@@ -206,7 +210,7 @@ export function answerSession(
     return legacyAnswerSession(session, card, rating, reviewId, now);
   const s = upgradeCardSession(session),
     item = s.items.find((i) => i.id === card.id);
-  if (!item || !["new", "reinforce"].includes(item.status)) return session;
+  if (!item || (!["new", "reinforce"].includes(item.status) && !pendingCheck(item))) return session;
   const attempts = item.attempts + 1;
   const graded = validScore(score) || tableScore;
   const remembered = graded
@@ -253,6 +257,10 @@ export function answerSession(
       i.id === card.id
         ? {
             ...i,
+            ...(pendingCheck(i) ? { confirmation: "done" as const }
+              : graded && s.mode === "learn" && !i.confirmation && !i.guidedPractice &&
+                score >= 5 && score < 7 && s.items.length > confirmationGap(s.items.length)
+                ? { confirmation: "pending" as const } : {}),
             attempts,
             seen: true,
             failures,
@@ -335,7 +343,7 @@ export function skipSessionCard(
     lastId: id,
     updatedAt: new Date(now).toISOString(),
     items: session.items.map((i) =>
-      i.id === id ? { ...i, seen: true, status: "skipped" } : i,
+      i.id !== id ? i : pendingCheck(i) ? { ...i, confirmation: "done" } : { ...i, seen: true, status: "skipped" },
     ),
   };
 }

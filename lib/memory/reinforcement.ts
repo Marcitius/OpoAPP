@@ -8,6 +8,8 @@ export function failureGap(size: number, failures: number) {
   const first = Math.max(8, Math.min(16, Math.ceil(size / 5)));
   return first + (failures >= 2 ? 4 : 0);
 }
+export const confirmationGap = (size: number) => failureGap(size, 1) * 2;
+export const pendingCheck = (item: SessionItem) => item.status === "remembered" && item.confirmation === "pending";
 export const automaticFailureLimit = 3;
 
 // Freeze independent recall grades, so practising a card during this session
@@ -66,7 +68,7 @@ export function nextScoredItem(
   available: SessionItem[],
 ): SessionItem | undefined {
   const fresh = available.find((i) => i.status === "new");
-  if (!available.some((i) => i.status === "reinforce")) return fresh;
+  if (!available.some((i) => i.status === "reinforce" || pendingCheck(i))) return fresh;
   // One last *answered* turn per distinct card. Passing, viewing the queue,
   // reloading or changing the clock cannot advance this index. The kth newest
   // turn being later than a miss proves that k different answers intervene.
@@ -83,7 +85,11 @@ export function nextScoredItem(
     return fresh;
   const trail = s.trail ?? [];
   let best: SessionItem | undefined;
+  let check: SessionItem | undefined;
   for (const item of available) {
+    if (s.mode === "learn" && pendingCheck(item) && item.id !== trail.at(-1) &&
+        turns[confirmationGap(s.items.length)-1] > item.lastTurn &&
+        (!check || item.lastTurn < check.lastTurn)) check = item;
     if (item.status !== "reinforce" || item.id === trail.at(-1)) continue;
     if (item.gap > 0) {
       if (item.guidedPractice && !item.attempts) {
@@ -107,5 +113,5 @@ export function nextScoredItem(
     }
     if (!best || comparePending(item, best) < 0) best = item;
   }
-  return best ?? fresh;
+  return best ?? check ?? fresh;
 }

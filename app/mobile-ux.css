@@ -55,7 +55,7 @@
   gap: 4px;
   padding: 4px;
   border-radius: 12px;
-  background: #eaf0e5;
+  background: var(--night-raised, #eaf0e5);
 }
 .plan-activity-switch button {
   flex: 1;
@@ -64,10 +64,10 @@
   background: none;
   min-height: 43px;
   font-size: 13px;
-  color: #698063;
+  color: var(--night-green, #698063);
 }
 .plan-activity-switch button.active {
-  background: white;
+  background: var(--night-surface, white);
   color: var(--green);
   font-weight: 650;
 }
@@ -156,13 +156,13 @@ button:disabled {
 button:focus-visible,
 a:focus-visible,
 summary:focus-visible {
-  outline: 3px solid #8bb5a0;
+  outline: 3px solid var(--night-control, #8bb5a0);
   outline-offset: 3px;
 }
 input:focus,
 textarea:focus,
 select:focus {
-  outline: 2px solid #8bb5a0;
+  outline: 2px solid var(--night-control, #8bb5a0);
   outline-offset: 1px;
 }
 button svg {
@@ -244,12 +244,12 @@ select {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #6c9c77;
+  background: var(--night-soft-green, #6c9c77);
   display: inline-block;
   flex-shrink: 0;
 }
 .offline .status-dot {
-  background: #b18c51;
+  background: var(--night-soft-gold, #b18c51);
 }
 .ux-page {
   display: grid;
@@ -328,22 +328,22 @@ select {
   line-height: 1.3;
 }
 .primary-button {
-  background: var(--green);
+  background: var(--night-action, var(--green));
   color: #fff;
   border: 1px solid var(--green);
 }
 .primary-button:hover {
-  background: #214d39;
+  background: var(--night-action, #214d39);
 }
 .secondary-button {
-  background: #edf1ec;
+  background: var(--night-raised, #edf1ec);
   border: 1px solid transparent;
-  color: #344e3f;
+  color: var(--night-green, #344e3f);
 }
 .danger-button {
-  background: #fff0ed;
+  background: var(--night-soft-red, #fff0ed);
   border: 0;
-  color: #a24738;
+  color: var(--night-red, #a24738);
 }
 .full {
   width: 100%;
@@ -362,7 +362,7 @@ select {
   padding: 0;
 }
 .icon-button:hover {
-  background: #edf1ec;
+  background: var(--night-raised, #edf1ec);
 }
 .ux-sidebar {
   display: none;
@@ -379,8 +379,8 @@ select {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   align-items: center;
-  background: #fcfdfb;
-  border-top: 1px solid #e8ece6;
+  background: var(--night-surface, #fcfdfb);
+  border-top: 1px solid var(--night-line, #e8ece6);
   box-shadow: 0 -6px 28px #21352a04;
 }
 .ux-bottom-nav button {
@@ -392,7 +392,7 @@ select {
   height: 54px;
   min-width: 0;
   background: none;
-  color: #87918a;
+  color: var(--night-muted, #87918a);
   border: 0;
   font-size: 10px;
   font-weight: 550;
@@ -406,7 +406,7 @@ select {
   color: var(--green);
 }
 .ux-bottom-nav button.active svg {
-  background: #e7eee6;
+  background: var(--night-raised, #e7eee6);
   box-shadow: 0 0 0 6px #e7eee6;
   border-radius: 8px;
 }
@@ -449,9 +449,9 @@ select {
   color: var(--green);
 }
 .today-welcome time {
-  background: #ebf0e9;
+  background: var(--night-raised, #ebf0e9);
   border-radius: 16px;
-  color: #637263;
+  color: var(--night-muted, #637263);
   padding: 13px 11px;
   font-size: 13px;
   max-width: 64px;
@@ -501,13 +501,13 @@ select {
   flex-shrink: 0;
 }
 .review-start {
-  background: #285943;
+  background: var(--night-action, #285943);
   color: #fff;
   box-shadow: 0 9px 20px #28594313;
 }
 .study-start {
-  background: #e9eee6;
-  color: #2d4b37;
+  background: var(--night-raised, #e9eee6);
+  color: var(--night-green, #2d4b37);
 }
 .action-symbol {
   height: 44px;
@@ -520,7 +520,7 @@ select {
   background: #ffffff12;
 }
 .study-start .action-symbol {
-  background: #dbe5d5;
+  background: var(--night-soft-green, #dbe5d5);
 }
 .action-main {
   display: flex;
@@ -581,7 +581,7 @@ select {
 .priority-number {
   font-size: 13px;
   font-weight: 500;
-  color: #9da69c;
+  color: var(--night-muted, #9da69c);
   flex-shrink: 0;
   width: 22px;
 }
@@ -604,19 +604,19 @@ select {
 }
 .action-tag {
   font-size: 10px;
-  background: #e9eee6;
-  color: #536e54;
+  background: var(--night-raised, #e9eee6);
+  color: var(--night-green, #536e54);
   border-radius: 7px;
   padding: 5px 8px;
   flex-shrink: 0;
 }
 .action-tag.study {
-  background: #e9ecef;
-  color: #60717b;
+  background: var(--night-raised, #e9ecef);
+  color: var(--night-blue, #60717b);
 }
 .daily-progress {
   padding: 22px;
-  background: #fff;
+  background: var(--night-surface, #fff);
   border-radius: var(--ux-radius);
 }
 .daily-progress > .ux-section-head {
@@ -638,7 +638,7 @@ select {
 }
 .ux-progress-track {
   height: 5px;
-  background: #e8ece5;
+  background: var(--night-line, #e8ece5);
   border-radius: 20px;
   overflow: hidden;
   grid-column: 1/-1;
@@ -647,7 +647,7 @@ select {
 .ux-progress-track i {
   height: 100%;
   display: block;
-  background: #6c956c;
+  background: var(--night-action, #6c956c);
   border-radius: 20px;
   transition: width 0.25s;
 }
@@ -711,16 +711,16 @@ select {
   color: var(--ux-muted);
 }
 .simple-row svg {
-  color: #8b9c8c;
+  color: var(--night-muted, #8b9c8c);
 }
 .ux-search {
-  background: #edf0ea;
+  background: var(--night-raised, #edf0ea);
   border-radius: 13px;
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 2px 13px;
-  color: #82907f;
+  color: var(--night-muted, #82907f);
 }
 .ux-search input {
   height: 48px;
@@ -745,7 +745,7 @@ select {
   gap: 12px;
 }
 .review-modes button {
-  background: white;
+  background: var(--night-surface, white);
   border: 0;
   border-radius: 18px;
   padding: 21px 17px;
@@ -819,17 +819,17 @@ select {
   line-height: 1.4;
 }
 .settings-row > svg {
-  color: #849080;
+  color: var(--night-muted, #849080);
 }
 .row-icon {
   width: 42px;
   height: 42px;
   border-radius: 13px;
-  background: #e9eee6;
+  background: var(--night-raised, #e9eee6);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #607b60;
+  color: var(--night-green, #607b60);
   flex-shrink: 0;
 }
 .more-page {
@@ -913,17 +913,17 @@ select {
   line-height: 1.4;
 }
 .temario-row-main > svg {
-  color: #98a596;
+  color: var(--night-muted, #98a596);
 }
 .node-symbol {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #7c957c;
+  color: var(--night-green, #7c957c);
   flex-shrink: 0;
 }
 .temario-detail {
-  background: white;
+  background: var(--night-surface, white);
   border-radius: 22px;
   padding: 24px;
   align-self: start;
@@ -956,19 +956,19 @@ select {
   text-transform: capitalize;
 }
 .assessment-chip.bien {
-  color: #477252;
-  background: #e7f0e6;
+  color: var(--night-green, #477252);
+  background: var(--night-raised, #e7f0e6);
 }
 .assessment-chip.regular {
-  color: #9b743f;
-  background: #f4ecd9;
+  color: var(--night-gold, #9b743f);
+  background: var(--night-soft-gold, #f4ecd9);
 }
 .assessment-chip.mal {
-  color: #a1564b;
-  background: #f5e7e2;
+  color: var(--night-red, #a1564b);
+  background: var(--night-soft-red, #f5e7e2);
 }
 .selection-check {
-  border: 1px solid #b5c7b3;
+  border: 1px solid var(--night-line, #b5c7b3);
   border-radius: 7px;
   width: 22px;
   height: 22px;
@@ -978,7 +978,7 @@ select {
   justify-content: center;
 }
 .selection-check.selected {
-  background: var(--green);
+  background: var(--night-action, var(--green));
   color: #fff;
 }
 .selection-summary {
@@ -1009,7 +1009,7 @@ select {
   width: 100%;
   max-width: 600px;
   max-height: calc(var(--visual-height) - 18px - env(safe-area-inset-top));
-  background: #fcfdfb;
+  background: var(--night-surface, #fcfdfb);
   color: var(--ux-ink);
   border-radius: 28px 28px 0 0;
   box-shadow: 0 -10px 60px #122e2910;
@@ -1030,7 +1030,7 @@ select {
   height: 4px;
   width: 38px;
   border-radius: 5px;
-  background: #d4dbd1;
+  background: var(--night-line, #d4dbd1);
 }
 .sheet-header {
   padding: 8px 24px 19px;
@@ -1075,7 +1075,7 @@ select {
 .sheet-content label {
   display: grid;
   gap: 8px;
-  color: #3b4b41;
+  color: var(--night-ink, #3b4b41);
   font-size: 13px;
   font-weight: 500;
   margin: 0;
@@ -1089,10 +1089,10 @@ select {
 .sheet-content select,
 .sheet-content textarea {
   width: 100%;
-  border: 1px solid #dce4d8;
+  border: 1px solid var(--night-line, #dce4d8);
   min-height: 48px;
   border-radius: 12px;
-  background: #fff;
+  background: var(--night-surface, #fff);
   color: var(--ux-ink);
   padding: 12px;
   font-size: 16px;
@@ -1143,11 +1143,11 @@ select {
   margin: 13px 0;
 }
 .danger-text {
-  color: #a34e42 !important;
+  color: var(--night-red, #a34e42) !important;
 }
 .form-error {
   font-size: 13px;
-  color: #a84a3a;
+  color: var(--night-red, #a84a3a);
 }
 .sheet-fullscreen {
   height: var(--visual-height);
@@ -1185,23 +1185,23 @@ select {
   text-align: center;
   font-size: 14px;
   font-weight: 600;
-  background: #edf0e9;
-  color: #697263;
+  background: var(--night-raised, #edf0e9);
+  color: var(--night-muted, #697263);
 }
 .assessment-buttons button > span {
   font-size: 21px;
 }
 .assessment-buttons .mal {
-  background: #f4e7e2;
-  color: #9e5147;
+  background: var(--night-soft-red, #f4e7e2);
+  color: var(--night-red, #9e5147);
 }
 .assessment-buttons .regular {
-  background: #f4eedc;
-  color: #987c42;
+  background: var(--night-soft-gold, #f4eedc);
+  color: var(--night-gold, #987c42);
 }
 .assessment-buttons .bien {
-  background: #e6eee2;
-  color: #4c784e;
+  background: var(--night-soft-green, #e6eee2);
+  color: var(--night-green, #4c784e);
 }
 .assessment-buttons button.selected {
   border: 2px solid currentColor;
@@ -1215,7 +1215,7 @@ select {
   position: fixed;
   inset: 0;
   z-index: 9000;
-  background: #fcfdfb;
+  background: var(--night-surface, #fcfdfb);
   color: var(--ux-ink);
   display: flex;
   flex-direction: column;
@@ -1233,7 +1233,7 @@ select {
   gap: 10px;
   padding: calc(12px + env(safe-area-inset-top)) 22px 12px;
   min-height: 65px;
-  background: #fcfdfb;
+  background: var(--night-surface, #fcfdfb);
 }
 .immersion-header > span {
   font-size: 14px;
@@ -1242,7 +1242,7 @@ select {
 }
 .immersion-header > span small {
   font-weight: 400;
-  color: #8b968c;
+  color: var(--night-muted, #8b968c);
 }
 .exit-session {
   border: 0;
@@ -1251,24 +1251,24 @@ select {
   align-items: center;
   gap: 2px;
   min-height: 44px;
-  color: #566e5c;
+  color: var(--night-green, #566e5c);
   font-size: 14px;
   padding: 0;
   text-align: left;
 }
 .session-save {
   font-size: 10px;
-  color: #8b968c;
+  color: var(--night-muted, #8b968c);
   white-space: nowrap;
 }
 .session-progress-line {
   height: 3px;
-  background: #e7ede5;
+  background: var(--night-raised, #e7ede5);
   flex-shrink: 0;
 }
 .session-progress-line i {
   display: block;
-  background: #7b9b70;
+  background: var(--night-soft-green, #7b9b70);
   height: 100%;
   transition: width 0.15s;
 }
@@ -1348,8 +1348,8 @@ select {
   display: flex;
   gap: 13px;
   align-items: center;
-  background: #f1f3ee;
-  color: #34493b;
+  background: var(--night-raised, #f1f3ee);
+  color: var(--night-ink, #34493b);
   border: 1px solid transparent;
   border-radius: 15px;
   padding: 17px 15px;
@@ -1363,18 +1363,18 @@ select {
   font-weight: 650;
   width: 24px;
   flex-shrink: 0;
-  color: #7d8c7c;
+  color: var(--night-muted, #7d8c7c);
 }
 .review-options button.selected {
-  background: #e6eee3;
-  border-color: #8fa889;
+  background: var(--night-raised, #e6eee3);
+  border-color: var(--night-control, #8fa889);
 }
 .written-entry textarea {
   width: 100%;
   min-height: 170px;
   font-size: 17px;
-  background: #f4f6f1;
-  border: 1px solid #dfe7dc;
+  background: var(--night-raised, #f4f6f1);
+  border: 1px solid var(--night-line, #dfe7dc);
   border-radius: 16px;
   padding: 17px;
   line-height: 1.6;
@@ -1384,7 +1384,7 @@ select {
   display: flex;
   align-items: center;
   gap: 14px;
-  background: #edf3e9;
+  background: var(--night-raised, #edf3e9);
   padding: 18px;
   border-radius: 14px;
   margin-bottom: 18px;
@@ -1401,7 +1401,7 @@ select {
 }
 .review-detail summary {
   cursor: pointer;
-  color: #516a54;
+  color: var(--night-green, #516a54);
   font-weight: 600;
   padding: 10px 0;
 }
@@ -1411,13 +1411,13 @@ select {
   margin: 0 0 16px;
 }
 .choice-feedback.correct {
-  color: #477b4d;
+  color: var(--night-green, #477b4d);
 }
 .choice-feedback.incorrect {
-  color: #a16e42;
+  color: var(--night-red, #a16e42);
 }
 .choice-solution {
-  background: #edf3e8;
+  background: var(--night-raised, #edf3e8);
   border-radius: 15px;
   padding: 16px;
   font-size: 15px;
@@ -1428,7 +1428,7 @@ select {
 .review-controls {
   flex-shrink: 0;
   padding: 17px 20px calc(18px + env(safe-area-inset-bottom));
-  background: #fcfdfb;
+  background: var(--night-surface, #fcfdfb);
   border-top: 1px solid var(--ux-line);
   width: 100%;
   max-width: 820px;
@@ -1452,7 +1452,7 @@ select {
   gap: 6px;
   min-height: 38px;
   font-size: 12px;
-  color: #899080;
+  color: var(--night-muted, #899080);
   padding: 0 6px;
 }
 .rating-prompt {
@@ -1473,8 +1473,8 @@ select {
   display: grid;
   gap: 5px;
   align-content: center;
-  background: #edf2e9;
-  color: #4c744e;
+  background: var(--night-raised, #edf2e9);
+  color: var(--night-green, #4c744e);
 }
 .review-rating-buttons button span {
   font-size: 20px;
@@ -1485,16 +1485,16 @@ select {
   font-weight: 600;
 }
 .review-rating-buttons .again {
-  color: #934a3d;
-  background: #f4e8e2;
+  color: var(--night-red, #934a3d);
+  background: var(--night-soft-red, #f4e8e2);
 }
 .review-rating-buttons .hard {
-  color: #806321;
-  background: #f4eedb;
+  color: var(--night-gold, #806321);
+  background: var(--night-soft-gold, #f4eedb);
 }
 .review-rating-buttons .easy {
-  color: #386172;
-  background: #e4eff1;
+  color: var(--night-blue, #386172);
+  background: var(--night-soft-blue, #e4eff1);
 }
 .review-rating-buttons button:active {
   transform: scale(0.96);
@@ -1523,7 +1523,7 @@ select {
   margin: 14px 0 30px;
 }
 .session-note {
-  background: #f0f3e9;
+  background: var(--night-raised, #f0f3e9);
   border-radius: 18px;
   padding: 18px 19px;
   margin: 25px 0;
@@ -1532,7 +1532,7 @@ select {
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: #799072;
+  color: var(--night-green, #799072);
   text-transform: uppercase;
 }
 .session-note p {
@@ -1542,7 +1542,7 @@ select {
 }
 .session-guidance {
   font-size: 15px;
-  color: #9ba499;
+  color: var(--night-muted, #9ba499);
   line-height: 1.8;
   max-width: 460px;
   margin-top: 30px;
@@ -1564,7 +1564,7 @@ select {
 .study-session-footer > .ux-link {
   width: 100%;
   margin-top: 8px;
-  color: #8a9685;
+  color: var(--night-muted, #8a9685);
   font-size: 12px;
 }
 .session-complete {
@@ -1591,8 +1591,8 @@ select {
   width: 74px;
   height: 74px;
   border-radius: 50%;
-  background: #e5eee0;
-  color: #607e56;
+  background: var(--night-soft-green, #e5eee0);
+  color: var(--night-green, #607e56);
   margin: 0 auto 30px;
 }
 .complete-card {
@@ -1615,7 +1615,7 @@ select {
 }
 /* Useful progress, without dashboard decoration. */
 .syllabus-progress {
-  background: white;
+  background: var(--night-surface, white);
   border-radius: 22px;
   padding: 25px;
 }
@@ -1632,7 +1632,7 @@ select {
 .syllabus-progress h2 small {
   font-size: 22px;
   margin-left: 2px;
-  color: #8a9b82;
+  color: var(--night-green, #8a9b82);
 }
 .syllabus-progress p {
   font-size: 12px;
@@ -1660,16 +1660,16 @@ select {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #82a776;
+  background: var(--night-soft-green, #82a776);
 }
 .assessment-summary .regular i {
-  background: #bea467;
+  background: var(--night-soft-gold, #bea467);
 }
 .assessment-summary .mal i {
-  background: #bc8071;
+  background: var(--night-negative, #bc8071);
 }
 .study-rhythm {
-  background: white;
+  background: var(--night-surface, white);
   border-radius: 22px;
   padding: 24px;
 }
@@ -1693,7 +1693,7 @@ select {
 }
 .weak-percentage {
   font-size: 14px;
-  color: #a78052;
+  color: var(--night-gold, #a78052);
   text-align: right;
 }
 .weak-percentage small {
@@ -1726,7 +1726,7 @@ select {
   flex: 1 0 100%;
   width: auto;
   border: 0;
-  background: #edf0ea;
+  background: var(--night-raised, #edf0ea);
   min-height: 50px;
   border-radius: 13px;
   padding: 0 15px;
@@ -1870,7 +1870,7 @@ select {
   font-size: 9px;
   background: none;
   padding: 0;
-  color: #8a9a80;
+  color: var(--night-green, #8a9a80);
 }
 .app-v11 .card-row > div:not(.card-actions) {
   grid-column: 1;
@@ -1893,7 +1893,7 @@ select {
   grid-column: 1;
   grid-row: 3;
   font-size: 10px;
-  color: #8b9686;
+  color: var(--night-muted, #8b9686);
 }
 .app-v11 .card-row > .card-actions {
   grid-column: 2;
@@ -1920,7 +1920,7 @@ select {
   color: var(--ux-muted);
 }
 .library-filter-row select {
-  background: white;
+  background: var(--night-surface, white);
   border: 0;
   padding: 12px;
   border-radius: 11px;
@@ -1948,7 +1948,7 @@ select {
   border: 0;
   box-shadow: none;
   border-radius: 20px;
-  background: #fff;
+  background: var(--night-surface, #fff);
 }
 .app-v11 .study-organizer-toolbar {
   display: flex;
@@ -1962,7 +1962,7 @@ select {
 .app-v11 .study-view-switch {
   display: flex;
   gap: 4px;
-  background: #e9eee5;
+  background: var(--night-raised, #e9eee5);
   border: 0;
   border-radius: 13px;
   padding: 4px;
@@ -1974,12 +1974,12 @@ select {
   border: 0;
   border-radius: 10px;
   font-size: 12px;
-  color: #81917b;
+  color: var(--night-green, #81917b);
   background: none;
 }
 .app-v11 .study-view-switch button.active {
   color: var(--green);
-  background: #fff;
+  background: var(--night-surface, #fff);
   box-shadow: 0 2px 5px #20332009;
 }
 .app-v11 .study-organizer-actions {
@@ -1999,7 +1999,7 @@ select {
 .app-v11 .study-summary-grid article {
   border: 0;
   box-shadow: none;
-  background: #edf1e9;
+  background: var(--night-raised, #edf1e9);
   border-radius: 15px;
   padding: 15px;
 }
@@ -2050,7 +2050,7 @@ select {
 }
 .app-v11 .psych-card {
   display: flex;
-  background: white;
+  background: var(--night-surface, white);
   border: 0;
   border-radius: 18px;
   box-shadow: none;
@@ -2064,7 +2064,7 @@ select {
   height: 50px;
   min-height: 50px;
   border-radius: 12px;
-  background: #edf1e8;
+  background: var(--night-raised, #edf1e8);
   font-size: 10px;
   align-self: flex-start;
 }
@@ -2112,14 +2112,14 @@ select {
 .app-v11 .psych-actions a {
   min-height: 42px;
   border: 0;
-  background: #edf2e9;
+  background: var(--night-raised, #edf2e9);
   color: var(--green);
   font-size: 11px;
   padding: 8px 10px;
   border-radius: 10px;
 }
 .app-v11 .psych-actions .psych-register {
-  background: var(--green);
+  background: var(--night-action, var(--green));
   color: #fff;
 }
 .app-v11 .psych-toolbar {
@@ -2130,7 +2130,7 @@ select {
 }
 .app-v11 .psych-toolbar .search-box {
   flex: 1 0 100%;
-  background: #eaf0e6;
+  background: var(--night-raised, #eaf0e6);
   border: 0;
 }
 .app-v11 .psych-toolbar select {
@@ -2139,7 +2139,7 @@ select {
   max-width: 100%;
   font-size: 12px;
   padding: 11px 8px;
-  background: #fff;
+  background: var(--night-surface, #fff);
   border: 0;
   border-radius: 10px;
 }
@@ -2149,7 +2149,7 @@ select {
 .app-v11 .psych-summary-grid > div {
   border: 0;
   box-shadow: none;
-  background: #edf2e8;
+  background: var(--night-raised, #edf2e8);
   border-radius: 15px;
 }
 .app-v11 .attempt-history-row {
@@ -2160,7 +2160,7 @@ select {
   font-size: 9px;
   background: none;
   padding: 0;
-  color: #8a967f;
+  color: var(--night-green, #8a967f);
 }
 .app-v11 .psych-heading {
   align-items: flex-start;
@@ -2201,8 +2201,8 @@ select {
   height: 55px;
   flex-shrink: 0;
   border-radius: 18px;
-  background: #e7eee1;
-  color: #6e895f;
+  background: var(--night-soft-green, #e7eee1);
+  color: var(--night-green, #6e895f);
 }
 .settings-identity strong {
   font-size: 16px;
@@ -2218,7 +2218,7 @@ select {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  color: #4f7950;
+  color: var(--night-green, #4f7950);
   font-size: 14px;
 }
 .settings-status small {
@@ -2260,7 +2260,7 @@ select {
 }
 .account-page .brand-mark {
   border-radius: 16px;
-  background: var(--green);
+  background: var(--night-action, var(--green));
 }
 .account-page .account-card h1 {
   font-size: 34px;
@@ -2276,8 +2276,8 @@ select {
 }
 .account-notice {
   font-size: 12px;
-  background: #f4eddd;
-  color: #896c39;
+  background: var(--night-soft-gold, #f4eddd);
+  color: var(--night-gold, #896c39);
   padding: 14px;
   border-radius: 12px;
 }
@@ -2450,8 +2450,8 @@ select {
     inset: 0 auto 0 0;
     width: 210px;
     padding: 35px 23px 28px;
-    background: #f0f3ed;
-    border-right: 1px solid #e5eae0;
+    background: var(--night-raised, #f0f3ed);
+    border-right: 1px solid var(--night-line, #e5eae0);
     z-index: 200;
   }
   .ux-brand {
@@ -2463,7 +2463,7 @@ select {
   .ux-brand-icon {
     width: 36px;
     height: 36px;
-    background: var(--green);
+    background: var(--night-action, var(--green));
     color: white;
     display: flex;
     align-items: center;
@@ -2479,7 +2479,7 @@ select {
   .ux-brand small {
     display: block;
     font-size: 9px;
-    color: #8a9584;
+    color: var(--night-muted, #8a9584);
     margin-top: 5px;
   }
   .ux-sidebar nav {
@@ -2498,16 +2498,16 @@ select {
     font-weight: 500;
     text-align: left;
     min-height: 51px;
-    color: #778670;
+    color: var(--night-green, #778670);
   }
   .ux-sidebar nav button.active {
-    background: #e3ebdf;
+    background: var(--night-soft-green, #e3ebdf);
     color: var(--green);
     font-weight: 650;
   }
   .ux-sidebar-foot {
     margin-top: auto;
-    color: #87937f;
+    color: var(--night-muted, #87937f);
     font-size: 10px;
     line-height: 1.6;
   }
@@ -3124,7 +3124,7 @@ select {
   gap: 12px;
   border: 0;
   border-radius: 14px;
-  background: #fff;
+  background: var(--night-surface, #fff);
   text-align: left;
   padding: 12px 14px;
   min-height: 56px;
@@ -3140,7 +3140,7 @@ select {
 }
 .hierarchy-field-button small {
   font-size: 12px;
-  color: #637169;
+  color: var(--night-muted, #637169);
   margin-bottom: 4px;
 }
 .hierarchy-field-button strong {
@@ -3188,7 +3188,7 @@ select {
 }
 .picker-choose small {
   font-size: 12px;
-  color: #637169;
+  color: var(--night-muted, #637169);
   margin-top: 4px;
 }
 .picker-choose:disabled {
@@ -3203,7 +3203,7 @@ select {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border: 2px solid #a6b9ac;
+  border: 2px solid var(--night-control, #a6b9ac);
   border-radius: 9px;
   width: 28px;
   height: 28px;
@@ -3211,8 +3211,8 @@ select {
   color: inherit;
 }
 .selection-check.selected {
-  background: #285943;
-  border-color: #285943;
+  background: var(--night-action, #285943);
+  border-color: var(--night-green, #285943);
   color: white;
 }
 .picker-selection {
@@ -3233,7 +3233,7 @@ select {
 .collection-item {
   display: flex;
   align-items: center;
-  background: #fff;
+  background: var(--night-surface, #fff);
   border-radius: 14px;
 }
 .collection-item > .simple-row {
@@ -3265,17 +3265,17 @@ select {
   overflow-wrap: anywhere;
 }
 .collection-card-main small {
-  color: #637169;
+  color: var(--night-muted, #637169);
   margin-top: 5px;
 }
 .save-review-action {
   display: block;
-  background: #e8f1eb;
+  background: var(--night-raised, #e8f1eb);
   border: 0;
   border-radius: 12px;
   padding: 12px 16px;
   min-height: 44px;
-  color: #285943;
+  color: var(--night-green, #285943);
   font-size: 14px;
   font-weight: 650;
   margin: 4px 0 18px;
@@ -3326,7 +3326,7 @@ select {
 }
 .library-row-main small {
   font-size: 12px;
-  color: #637169;
+  color: var(--night-muted, #637169);
   margin: 4px 0;
 }
 .selection-toolbar,
@@ -3334,7 +3334,7 @@ select {
   position: sticky;
   top: 0;
   z-index: 4;
-  background: #edf4ef;
+  background: var(--night-raised, #edf4ef);
   border-radius: 14px;
   padding: 12px;
   display: flex;
@@ -3359,7 +3359,7 @@ select {
 .hierarchy-field-button:focus-visible,
 .picker-choose:focus-visible,
 .selection-check:focus-visible {
-  outline: 3px solid #50846a;
+  outline: 3px solid var(--night-green, #50846a);
   outline-offset: 3px;
 }
 .sheet-content {
@@ -3430,7 +3430,7 @@ select {
 .session-mode-list small {
   font-size: 13px;
   font-weight: 400;
-  color: var(--ux-muted, #627168);
+  color: var(--ux-muted, var(--night-muted, #627168));
 }
 .remove-review-action,
 .collection-mode-action {
@@ -3585,7 +3585,7 @@ select {
 }
 .score-help {
   display: block;
-  color: var(--muted, #52645b);
+  color: var(--muted, var(--night-muted, #52645b));
   font-size: 0.76rem;
   line-height: 1.4;
   margin-top: 5px;
@@ -3617,8 +3617,8 @@ select {
   width: 100%;
   max-width: 100%;
   border-radius: 10px;
-  background: var(--surface, #fff);
-  border: 1px solid #d5ded8;
+  background: var(--surface, var(--night-surface, #fff));
+  border: 1px solid var(--night-line, #d5ded8);
   padding: 8px;
   color: inherit;
   font: inherit;
@@ -3652,13 +3652,13 @@ select {
   margin: 18px 0;
 }
 .daily-report-summary div {
-  background: #f1f5f2;
+  background: var(--night-raised, #f1f5f2);
   border-radius: 12px;
   padding: 12px;
 }
 .daily-report-summary dt {
   font-size: 0.8rem;
-  color: #52645b;
+  color: var(--night-muted, #52645b);
 }
 .daily-report-summary dd {
   font-size: 1.5rem;
@@ -3677,12 +3677,12 @@ select {
   width: 22px;
   height: 22px;
   flex-shrink: 0;
-  accent-color: #285943;
+  accent-color: var(--night-green, #285943);
 }
 .report-context small {
   display: block;
   margin-top: 4px;
-  color: #52645b;
+  color: var(--night-muted, #52645b);
 }
 .session-batch-actions {
   display: flex;
@@ -3694,7 +3694,7 @@ select {
   min-height: 44px;
 }
 .selectable-session {
-  border-bottom: 1px solid #e2e9e4;
+  border-bottom: 1px solid var(--night-line, #e2e9e4);
   padding: 12px 0;
 }
 .selectable-session > label {
@@ -3736,7 +3736,7 @@ select {
 }
 
 .grade-choices { display:flex; flex-wrap:wrap; gap:6px; }
-.grade-choices button { min-height:44px; padding:6px 12px; border:1px solid #84968c; border-radius:12px; background:#fff; color:#254337; font:inherit; }
-.grade-choices button[aria-pressed="true"] { background:#204e3b; color:#fff; border-color:#204e3b; font-weight:650; }
+.grade-choices button { min-height:44px; padding:6px 12px; border:1px solid var(--night-green, #84968c); border-radius:12px; background:var(--night-surface, #fff); color:var(--night-green, #254337); font:inherit; }
+.grade-choices button[aria-pressed="true"] { background:var(--night-action, #204e3b); color:#fff; border-color:var(--night-green, #204e3b); font-weight:650; }
 .grade-choices button[aria-pressed="true"]::before { content:"✓" / ""; margin-right:4px; }
 .grade-filter .grade-range input { min-width:0; width:100%; min-height:44px; font-size:16px; }

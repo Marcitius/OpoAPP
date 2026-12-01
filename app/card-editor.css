@@ -5,7 +5,7 @@
   min-width: 0;
   padding-block: 16px;
   margin-bottom: 16px;
-  border-block: 1px solid #dce4dc;
+  border-block: 1px solid var(--night-line, #dce4dc);
 }
 .card-import-prompts p {
   margin: 0;
@@ -31,9 +31,9 @@
   max-width: 100%;
   margin: 8px 0 0;
   padding: 12px;
-  border: 1px solid #ced8d0;
+  border: 1px solid var(--night-line, #ced8d0);
   border-radius: 10px;
-  background: #f4f7f3;
+  background: var(--night-raised, #f4f7f3);
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
   font-size: 16px;
   line-height: 1.5;
@@ -51,12 +51,12 @@
   min-height: 0;
   min-width: 0;
   overflow: visible;
-  border: 1px solid #ced8d0;
+  border: 1px solid var(--night-line, #ced8d0);
   border-radius: 14px;
-  background: white;
+  background: var(--night-surface, white);
 }
 .card-rich-editor:focus-within {
-  border-color: #548169;
+  border-color: var(--night-green, #548169);
   box-shadow: 0 0 0 2px #28594314;
 }
 .card-rich-editor[aria-busy="true"] {
@@ -68,7 +68,7 @@
   position: static;
   border-radius: 14px 14px 0 0;
   padding: 8px;
-  background: #f4f7f3;
+  background: var(--night-raised, #f4f7f3);
 }
 .card-rich-editor .material-toolbar-primary {
   gap: 5px;
@@ -124,7 +124,7 @@
 .card-rich-editor
   .tiptap:has(> p:only-child > br.ProseMirror-trailingBreak:only-child):before {
   content: attr(data-placeholder);
-  color: #78857b;
+  color: var(--night-muted, #78857b);
   float: left;
   height: 0;
   pointer-events: none;
@@ -234,23 +234,23 @@
 .rich-prose blockquote {
   margin: 1em 0;
   padding: 0.2em 0.9em;
-  border-left: 3px solid #86a28d;
-  color: #48624f;
+  border-left: 3px solid var(--night-control, #86a28d);
+  color: var(--night-green, #48624f);
 }
 .rich-prose a {
   text-decoration: underline;
-  color: #216143;
+  color: var(--night-green, #216143);
 }
 .rich-prose hr {
   border: 0;
-  border-top: 1px solid #c3cfc5;
+  border-top: 1px solid var(--night-line, #c3cfc5);
   margin: 1.2em 0;
 }
 .rich-prose pre {
   white-space: pre-wrap;
   padding: 0.75em;
   border-radius: 8px;
-  background: #f1f5ef;
+  background: var(--night-raised, #f1f5ef);
 }
 .rich-prose code {
   font-family: ui-monospace, monospace;
@@ -264,14 +264,14 @@
 }
 .rich-prose th,
 .rich-prose td {
-  border: 1px solid #bac9bd;
+  border: 1px solid var(--night-line, #bac9bd);
   min-width: 60px;
   padding: 8px;
   vertical-align: top;
 }
 .rich-prose th {
   font-weight: 750;
-  background: #edf3e9;
+  background: var(--night-raised, #edf3e9);
 }
 .rich-prose td > :last-child,
 .rich-prose th > :last-child {

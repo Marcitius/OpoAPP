@@ -68,7 +68,7 @@
   gap: 10px;
   flex-wrap: wrap;
   padding: 12px 20px;
-  background: #fff;
+  background: var(--night-surface, #fff);
   border-bottom: 1px solid var(--ux-line);
 }
 .material-document-actions > span {
@@ -87,7 +87,7 @@
   position: sticky;
   top: 0;
   z-index: 2;
-  background: #f8faf7;
+  background: var(--night-surface, #f8faf7);
   border-bottom: 1px solid var(--ux-line);
   padding: 8px 16px;
 }
@@ -110,8 +110,8 @@
 }
 .material-toolbar button:hover,
 .material-toolbar button[aria-pressed="true"] {
-  background: #dfeade;
-  color: #214d35;
+  background: var(--night-soft-green, #dfeade);
+  color: var(--night-green, #214d35);
 }
 .material-toolbar button[aria-label="Negrita"] {
   font-weight: 800;
@@ -128,7 +128,7 @@
   min-height: 40px;
   border: 1px solid var(--ux-line);
   border-radius: 8px;
-  background: #fff;
+  background: var(--night-surface, #fff);
   padding: 5px;
 }
 .material-toolbar-extra {
@@ -153,23 +153,23 @@
 }
 .material-editor .tiptap {
   outline: none;
-  background: white;
+  background: var(--night-surface, white);
   max-width: 860px;
   min-height: 65dvh;
   margin: 22px auto 60px;
   padding: 40px 48px;
   box-shadow: 0 3px 24px #1c32230a;
-  caret-color: #285943;
+  caret-color: var(--night-green, #285943);
 }
 .material-editor {
-  background: #f2f4f0;
+  background: var(--night-raised, #f2f4f0);
   min-height: 60dvh;
 }
 .material-prose {
   font-family: -apple-system, BlinkMacSystemFont, Inter, "Segoe UI", sans-serif;
   font-size: 17px;
   line-height: 1.7;
-  color: #25372b;
+  color: var(--night-ink, #25372b);
   overflow-wrap: anywhere;
   white-space: pre-wrap;
   tab-size: 4;
@@ -189,7 +189,7 @@
   line-height: 1.3;
   margin: 1.4em 0 0.7em;
   letter-spacing: -0.02em;
-  color: #253d2d;
+  color: var(--night-green, #253d2d);
 }
 .material-prose h1 {
   font-size: 1.9em;
@@ -250,23 +250,23 @@
   text-decoration: line-through;
 }
 .material-prose blockquote {
-  border-left: 3px solid #739681;
+  border-left: 3px solid var(--night-green, #739681);
   margin: 20px 0;
   padding: 6px 20px;
-  color: #4b6251;
+  color: var(--night-green, #4b6251);
 }
 .material-prose hr {
   border: 0;
-  border-top: 1px solid #bccabd;
+  border-top: 1px solid var(--night-line, #bccabd);
   margin: 26px 0;
 }
 .material-prose a {
-  color: #216143;
+  color: var(--night-green, #216143);
   text-decoration: underline;
 }
 .material-prose pre {
   white-space: pre-wrap;
-  background: #f2f5ef;
+  background: var(--night-raised, #f2f5ef);
   padding: 14px;
   border-radius: 8px;
 }
@@ -281,7 +281,7 @@
 }
 .material-prose td,
 .material-prose th {
-  border: 1px solid #b9c7b9;
+  border: 1px solid var(--night-line, #b9c7b9);
   min-width: 60px;
   padding: 8px;
   vertical-align: top;
@@ -289,7 +289,7 @@
 }
 .material-prose th {
   font-weight: 700;
-  background: #edf3e9;
+  background: var(--night-raised, #edf3e9);
 }
 .material-prose .selectedCell:after {
   content: "";
@@ -304,14 +304,14 @@
   top: 0;
   bottom: 0;
   width: 4px;
-  background: #6e9870;
+  background: var(--night-action, #6e9870);
   pointer-events: none;
 }
 .material-prose.resize-cursor {
   cursor: col-resize;
 }
 .material-notice {
-  background: #fff5da;
+  background: var(--night-soft-gold, #fff5da);
   padding: 16px;
   margin: 16px;
   display: flex;
@@ -478,7 +478,7 @@
   border-radius: 8px;
 }
 .material-image.is-selected {
-  outline: 2px solid #285943;
+  outline: 2px solid var(--night-green, #285943);
   outline-offset: 3px;
 }
 .material-image-status,

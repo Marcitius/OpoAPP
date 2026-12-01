@@ -1,5 +1,5 @@
 import type { Card } from "../study/legacy";
-import { comparePending } from "./reinforcement";
+import { comparePending, pendingCheck } from "./reinforcement";
 import {
   answerSession,
   nextSessionCard,
@@ -44,7 +44,7 @@ export function previewSessionQueue(
   };
   for (const id of activeIds) {
     const item = byItem.get(id);
-    if (item && ["new", "reinforce"].includes(item.status) && !consumed.has(id))
+    if (item && (["new", "reinforce"].includes(item.status) || pendingCheck(item)) && !consumed.has(id))
       consume(id);
   }
   const upcoming: SessionItem[] = [];

@@ -3,7 +3,7 @@ import { memo, useEffect, useMemo, useRef, useState } from "react";
 import type { Card, Folder } from "../../lib/study/legacy";
 import type { CardSession, SessionItem } from "../../lib/memory/session";
 import { previewSessionQueue } from "../../lib/memory/queuePreview";
-import { failureGap } from "../../lib/memory/reinforcement";
+import { failureGap, pendingCheck } from "../../lib/memory/reinforcement";
 import { cardSearchText } from "../../lib/study/cardSearch";
 import { formatScore } from "../../lib/memory/grades";
 import BottomSheet from "../sheets/BottomSheet";
@@ -30,7 +30,7 @@ const QueueRow = memo(function QueueRow({
     (item.status === "new"
       ? "Sin ver en esta sesión"
       : item.status === "remembered"
-        ? "Aprobada"
+        ? (pendingCheck(item) ? "Aprobada · comprobación si hay espacio" : "Aprobada")
         : item.status === "skipped"
           ? "Pasada"
           : "Por reforzar");
@@ -236,7 +236,7 @@ export default function SessionQueuePanel({
         <summary>Aprobadas · {model.approved.length}</summary>
         {approvedOpen && (
           <>
-            <p>Ya no se repiten en esta sesión.</p>
+            <p>{session.mode === "learn" && !session.format ? "Las suficientes pueden volver una vez si hay separación. Siguen contando como aprobadas." : "Ya no se repiten en esta sesión."}</p>
             <ul>
               {model.approved.slice(0, approvedLimit).map((item) => row(item))}
             </ul>

@@ -1,0 +1,62 @@
+/* Semantic night palette. Legacy declarations keep their original light value as a fallback. */
+:root { color-scheme: light; }
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --night-bg: #111a16;
+    --night-surface: #19251f;
+    --night-raised: #25332b;
+    --night-line: #435349;
+    --night-control: #73887a;
+    --night-ink: #edf5ef;
+    --night-muted: #b7c8bc;
+    --night-green: #98dfb6;
+    --night-red: #ffb2a1;
+    --night-gold: #f1d38f;
+    --night-blue: #add8f2;
+    --night-purple: #d5bfee;
+    --night-action: #315e48;
+    --night-negative: #733c35;
+    --night-soft-green: #243d30;
+    --night-soft-red: #482e2b;
+    --night-soft-gold: #413921;
+    --night-soft-blue: #253b46;
+    --night-soft-purple: #373044;
+    --night-surface-97: #19251ff7;
+    --night-surface-94: #19251ff0;
+    --night-surface-98: #19251ffa;
+    --night-surface-78: #19251fc7;
+    --paper: var(--night-bg);
+    --surface: var(--night-surface);
+    --ink: var(--night-ink);
+    --muted: var(--night-muted);
+    --line: var(--night-line);
+    --green: var(--night-green);
+    --green-dark: var(--night-green);
+    --green-soft: var(--night-soft-green);
+    --amber: var(--night-gold);
+    --border: var(--night-line);
+    --ux-ink: var(--night-ink);
+    --ux-muted: var(--night-muted);
+    --ux-bg: var(--night-bg);
+    --ux-line: var(--night-line);
+    --ux-green: var(--night-green);
+    --ux-green-soft: var(--night-soft-green);
+    --shadow: 0 16px 40px rgb(0 0 0 / 24%);
+  }
+}
+.appearance-picker { border: 0; min-inline-size: 0; padding: 0; margin: 24px 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.appearance-picker legend { padding: 0 0 12px; }
+.appearance-picker label {
+  display: inline-flex; gap: 8px; align-items: center; min-height: 46px; padding: 8px 14px; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font-size: 14px; font-weight: 600;
+}
+.appearance-picker label:has(input:checked) { border-color: var(--green); color: var(--green); background: var(--green-soft); }
+.appearance-picker input { margin: 0; width: 17px; height: 17px; accent-color: var(--green); }
+.appearance-picker label:focus-within { outline: 2px solid var(--green); outline-offset: 2px; }
+@media screen {
+  :root[data-theme="dark"] :is(.material-prose,.rich-content) mark { color: #17251f; }
+  :root[data-theme="dark"] :is(.material-prose,.rich-content) span[style*="color:" i]:not([style*="background" i]) { background-color: #fffefb; }
+  :root[data-theme="dark"] :is(.material-prose,.rich-content) mark span[style*="color:" i] { background-color: transparent; }
+  :root[data-theme="dark"] .action-main > :is(small,em) { opacity: .9; }
+}

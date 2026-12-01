@@ -20,6 +20,10 @@ export interface ReviewSessionProps {
   onNotes?: () => void;
   noteCount?: number;
   onDerive?: () => void;
+  suggestPractice?: boolean;
+  learnMode?: boolean;
+  confirmationTurn?: boolean;
+  exerciseReviewed?: boolean;
   onConnections?: () => void;
   onDelete?: () => void;
   onAcceptWritten?: () => void;
@@ -173,6 +177,9 @@ export default function ReviewSessionView(props: ReviewSessionProps) {
               {p.noteCount ? `Notas · ${p.noteCount}` : "Añadir nota"}
             </button>
           )}
+          {p.suggestPractice && (p.revealed || p.exerciseReviewed) && p.onDerive && (
+            <button className="ux-link" disabled={p.busy} onClick={p.onDerive}>Practicar solo la parte que olvido</button>
+          )}
           {p.onConnections && (
             <button
               className="ux-link"
@@ -187,6 +194,7 @@ export default function ReviewSessionView(props: ReviewSessionProps) {
           className={`review-question ${p.revealed ? "answer-side" : "question-side"}`}
         >
           <span className="ux-label">
+            {p.confirmationTurn && "Comprobación de Suficiente · "}
             {p.exerciseLabel ??
               (p.revealed
                 ? written
@@ -400,6 +408,7 @@ export default function ReviewSessionView(props: ReviewSessionProps) {
             </button>
           ) : (
             <ScorePicker
+              learnMode={p.learnMode}
               disabled={p.busy}
               incorrect={choice && !p.correct}
               hint={p.gradeHint}

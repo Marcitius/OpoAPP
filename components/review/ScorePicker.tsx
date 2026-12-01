@@ -1,10 +1,12 @@
 import { scoreGroups } from "../../lib/memory/grades";
 export default function ScorePicker({
+  learnMode,
   onScore,
   disabled,
   incorrect,
   hint,
 }: {
+  learnMode?: boolean;
   onScore: (score: number) => void;
   disabled?: boolean;
   incorrect?: boolean;
@@ -33,7 +35,7 @@ export default function ScorePicker({
         ))}
       </div>
       <small className="score-help">
-        Suspendida: vuelve después · Aprobada: terminada en esta sesión
+        {learnMode ? "Suficiente: puede volver una vez si hay espacio. Desde Notable, termina por hoy." : "Suspendida: vuelve después · Aprobada: terminada en esta sesión"}
       </small>
       {incorrect && (
         <small className="score-help">
