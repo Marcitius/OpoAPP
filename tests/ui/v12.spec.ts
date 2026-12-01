@@ -53,7 +53,7 @@ async function noTextFocus(page: Page) {
     ),
   ).toBe(false);
 }
-test("Aprendizaje nuevo: separación por tarjetas, Bien termina y checkpoint tras recarga", async ({
+test("Aprendizaje nuevo: separación por tarjetas, Aprendida termina y checkpoint tras recarga", async ({
   page,
 }) => {
   await page.clock.install({ time: new Date("2026-10-02T08:00:00Z") });
@@ -61,14 +61,14 @@ test("Aprendizaje nuevo: separación por tarjetas, Bien termina y checkpoint tra
   await more(page, /Temario y planificación/);
   await page.getByRole("button", { name: /Aprender tarjetas/ }).click();
   await expect(page.locator(".review-prompt")).toContainText("Artículo 53");
-  await grade(page, "Otra vez");
+  await grade(page, "Aprendiendo");
   await expect(page.locator(".review-prompt")).toContainText("Artículo 164");
   await page.clock.fastForward(300000);
-  await grade(page, "Bien");
+  await grade(page, "Aprendida");
   await expect(page.locator(".review-prompt")).toContainText(
     "Concepto de repaso 3",
   );
-  await grade(page, "Fácil");
+  await grade(page, "Aprendida");
   await expect(page.locator(".session-result-v12")).toBeVisible();
   await page
     .getByRole("button", { name: "Volver a intentar pendientes" })
@@ -79,19 +79,13 @@ test("Aprendizaje nuevo: separación por tarjetas, Bien termina y checkpoint tra
   await page.reload();
   await page.getByRole("button", { name: /Continuar sesión/ }).click();
   await expect(page.locator(".review-prompt")).toContainText("Artículo 53");
-  await grade(page, "Bien");
+  await grade(page, "Aprendida");
   await expect(
     page.getByRole("heading", { name: "Un paso más cerca." }),
   ).toBeVisible();
   const s = await page.evaluate(() => (window as any).__opogcQA.state());
-  const c = s.cards.find((c: any) => c.id === "basic1");
-  expect(c.fsrsReps).toBe(2);
-  expect(c.reviewCount).toBe(1);
-  expect(
-    s.reviews
-      .filter((r: any) => r.cardId === "basic1")
-      .map((r: any) => r.rating),
-  ).toEqual(["again", "good"]);
+  expect(s.settings.activeCardSession.learningEvents.map((e:any)=>e.mark)).toEqual(["learning","learned","learned","learned"]);
+  expect(s.reviews.filter((r:any)=>r.cardSessionId===s.settings.activeCardSession.id)).toEqual([]);
   expect(
     s.settings.activeCardSession.items.every(
       (i: any) => i.status === "remembered",

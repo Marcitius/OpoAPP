@@ -52,6 +52,15 @@ test("Aprender prioriza los fallos por día; la comprobación sobrevive al cierr
   await button("Entrar en Prueba recurrente").click();
   await button("Aprender este tema").click();
   await expect(page.locator(".review-prompt")).toHaveText("Pregunta memoria 1");
+  await button("Salir").click();
+  await expect(page.locator(".review-overlay")).toHaveCount(0);
+  await page.evaluate(async () => {
+    const qa=(window as any).__opogcQA, s=structuredClone(qa.state());
+    const session=s.settings.activeCardSession;
+    for (const v of [session,s.settings["cardSession:"+session.id]]) delete v.learningEvents;
+    await qa.receive(s);
+  });
+  await page.reload(); await page.getByRole("button",{name:/Continuar sesión/}).first().click();
   const suggestion = button("Practicar solo la parte que olvido");
   await expect(suggestion).toHaveCount(0);
   await button("Mostrar respuesta").click();

@@ -52,7 +52,7 @@ export default function SessionStatus({
           {readyAt ? "El refuerzo está preparado." : "Un paso más cerca."}
         </h2>
         <p>
-          {readyAt
+          {session.learningEvents ? (summary.weak + summary.skipped ? "Quedan tarjetas por aprender. Puedes darles otra vuelta ahora o guardar la sesión para más tarde." : "Has marcado todas como aprendidas. En Repasar podrás comprobar qué recuerdas y poner nota.") : readyAt
             ? "Has terminado esta vuelta. Dejamos algo de tiempo antes de volver a preguntarte lo que necesita refuerzo."
             : summary.weak + summary.skipped > 0
               ? session.grading === "scores-v1" &&
@@ -68,11 +68,11 @@ export default function SessionStatus({
           </div>
           <div>
             <strong>{summary.remembered}</strong>
-            <span>Recordadas</span>
+            <span>{session.learningEvents ? "Aprendidas" : "Recordadas"}</span>
           </div>
           <div>
             <strong>{summary.weak + summary.skipped}</strong>
-            <span>A reforzar</span>
+            <span>{session.learningEvents ? "Pendientes" : "A reforzar"}</span>
           </div>
         </div>
         {readyAt ? (

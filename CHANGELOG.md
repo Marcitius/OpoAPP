@@ -1,3 +1,9 @@
+## 15.10.0 — 2026-12-01
+
+- Dos opciones para las nuevas sesiones de Aprender: Aprendiendo y Aprendida. La primera vuelve con distancia, la segunda termina la tarjeta. Práctica manual para selecciones pequeñas.
+- El progreso y la cola distinguen las aprendidas de las pendientes. El informe diario contiene actividad de aprendizaje sin notas, también después de finalizar la sesión.
+- Se conserva la calificación en los repasos y en sesiones abiertas de versiones anteriores. Sin cambios de backend, fechas FSRS o medias históricas.
+
 ## 15.9.0 — 2026-11-30
 
 - Aprender y la selección de repasos vencidos utilizan un indicador de fallos recurrentes derivado del historial numérico. Limita la influencia de repetir un fallo en un mismo día y pierde fuerza si mejora el primer recuerdo en días posteriores.

@@ -1,11 +1,7 @@
-OpoGC v15.9 — Aprender con refuerzo espaciado
-
-Parche acumulativo para una copia del proyecto v15.6, v15.7 o v15.8.
-No necesitas instalar primero la v15.8. No es una copia de seguridad JSON.
-
-1. Descomprime el ZIP. Abre la carpeta «actualizar».
-2. Copia SU CONTENIDO a la raíz del proyecto (donde está package.json). Conserva las subcarpetas y sustituye los archivos coincidentes. No borres el resto del proyecto.
-3. Si despliegas desde GitHub, sube los cambios a la rama que Cloudflare tiene conectada. Despliega como hasta ahora (en Pages: npm run build, directorio de salida out).
-4. Tras el despliegue, abre OpoGC y acepta la actualización de la PWA cuando se ofrezca. En Biblioteca, abre un tema y pulsa «Aprender este tema».
-
-No hay migraciones SQL, nuevas dependencias ni cambios de configuración en Supabase.
+OpoGC v15.10 — Aprender sin nota
+Parche de código sobre v15.9. Si sigues en v15.6, v15.7 o v15.8, aplica primero el ZIP acumulativo de la v15.9.
+1. Descomprime este ZIP. Copia el CONTENIDO de actualizar/ a la raíz de tu proyecto, donde está package.json. Conserva las subcarpetas y sustituye los archivos coincidentes.
+2. Sube esos cambios a la rama que utilizas para desplegar. Mantén la configuración de Cloudflare Pages: npm run build, directorio out.
+3. Tras el despliegue, acepta la actualización de la PWA. No importes este ZIP en Biblioteca ni borres la aplicación o sus datos.
+4. Abre Biblioteca → tu tema → Aprender este tema. La nueva sesión ofrece Aprendiendo y Aprendida tras consultar la solución. Una sesión creada con v15.9 conserva sus botones anteriores.
+No hay operaciones SQL ni reconfiguración de Supabase.

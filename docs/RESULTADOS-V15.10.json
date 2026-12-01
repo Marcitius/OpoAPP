@@ -1,0 +1,29 @@
+{
+  "version": "15.10.0",
+  "typecheck": "OK",
+  "build": "OK",
+  "unit": {
+    "tests": 212,
+    "pass": 212,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "chromium": {
+    "tests": 25,
+    "passed": 25,
+    "specs": [
+      "acquisition",
+      "grades-report",
+      "recurring-recall",
+      "v12"
+    ],
+    "coverage": [
+      "Aprender sin nota: normal, escrita, test y tabla en 390×844 y 1366×768",
+      "Cambio de marca y reanudación, compatibilidad con una sesión previa de v15.9",
+      "Repaso con notas: medias, filtros e informes",
+      "Flujos de planificación y Biblioteca"
+    ]
+  },
+  "limites": "Ejecución local; sin despliegue. No probado en iPhone físico ni en una cuenta de producción."
+}

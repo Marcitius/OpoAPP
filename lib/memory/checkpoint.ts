@@ -92,6 +92,7 @@ export function closeCardSession(
         createdAt: session.createdAt,
         finishedAt: new Date(now).toISOString(),
         summary: sessionSummary(session),
+        ...(session.learningEvents ? { learningEvents:session.learningEvents } : {}),
         pendingCardIds: session.items
           .filter((i) => i.status !== "remembered")
           .map((i) => i.id),

@@ -3740,3 +3740,6 @@ select {
 .grade-choices button[aria-pressed="true"] { background:var(--night-action, #204e3b); color:#fff; border-color:var(--night-green, #204e3b); font-weight:650; }
 .grade-choices button[aria-pressed="true"]::before { content:"✓" / ""; margin-right:4px; }
 .grade-filter .grade-range input { min-width:0; width:100%; min-height:44px; font-size:16px; }
+
+.learning-actions {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; width:100%;}
+.learning-actions button {min-height:48px; margin:0;}

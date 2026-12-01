@@ -1,4 +1,6 @@
 "use client";
+import LearningActions from "./LearningActions";
+import type { LearningMark } from "../../lib/memory/acquisition";
 import { memo, useState, type ReactNode } from "react";
 import type { Card, Rating, WrittenAnswerResult } from "../../lib/study/legacy";
 import {
@@ -22,6 +24,7 @@ export interface ReviewSessionProps {
   onDerive?: () => void;
   suggestPractice?: boolean;
   learnMode?: boolean;
+  onLearningMark?: (mark:LearningMark)=>void;
   confirmationTurn?: boolean;
   exerciseReviewed?: boolean;
   onConnections?: () => void;
@@ -115,7 +118,7 @@ export default function ReviewSessionView(props: ReviewSessionProps) {
               {p.passedCount}
               <small>
                 {" "}
-                / {p.total} aprobadas · {p.position} vistas
+                / {p.total} {p.onLearningMark ? "aprendidas" : "aprobadas"} · {p.position} vistas
               </small>
             </>
           )}
@@ -139,10 +142,10 @@ export default function ReviewSessionView(props: ReviewSessionProps) {
           {p.queueControl}
           <span>
             {p.folder}
-            <small className="recall-score">
+            {p.onLearningMark ? <small>Aprendizaje sin nota</small> : <small className="recall-score">
               Media {formatScore(p.averageScore)} · Última{" "}
               {formatScore(p.latestScore)}
-            </small>
+            </small>}
           </span>
           {p.weakCount > 0 && <small>{p.weakCount} por reforzar</small>}
           <button
@@ -300,7 +303,7 @@ export default function ReviewSessionView(props: ReviewSessionProps) {
                         ))}
                       </div>
                       {!p.completed &&
-                        p.onAcceptWritten &&
+                        !p.onLearningMark && p.onAcceptWritten &&
                         !!p.writtenAnswer.trim() && (
                           <div className="self-review-action">
                             <button
@@ -390,9 +393,9 @@ export default function ReviewSessionView(props: ReviewSessionProps) {
                     : "Mostrar respuesta"}
               </button>
               <div className="review-secondary-actions">
-                <button disabled={p.busy} onClick={p.onUnknown}>
-                  No me la sé
-                </button>
+                {(!p.onLearningMark || written || choice) && <button disabled={p.busy} onClick={p.onLearningMark ? p.onReveal : p.onUnknown}>
+                  {p.onLearningMark ? "Ver solución" : "No me la sé"}
+                </button>}
                 <button disabled={p.busy} onClick={p.onNext}>
                   Pasar <Icon name="arrow" size={15} />
                 </button>
@@ -406,6 +409,8 @@ export default function ReviewSessionView(props: ReviewSessionProps) {
             >
               Continuar <Icon name="arrow" size={18} />
             </button>
+          ) : p.onLearningMark ? (
+            <LearningActions onMark={p.onLearningMark} busy={p.busy}/>
           ) : (
             <ScorePicker
               learnMode={p.learnMode}

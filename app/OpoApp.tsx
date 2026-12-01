@@ -214,6 +214,7 @@ import {
   saveSessionPresentation,
   restoredPresentation,
 } from "../lib/memory/checkpoint";
+import { isAcquisition, markLearning, type LearningMark } from "../lib/memory/acquisition";
 import { suggestFocusedPractice } from "../lib/memory/recurrence";
 import { shareJson, orderedDueCards } from "../lib/memory/performance";
 import { readReviewDraft } from "../lib/memory/draft";
@@ -1789,7 +1790,7 @@ export default function OpoApp() {
     displayedTurnRef.current = session.turn;
     presentationKeyRef.current = "";
     setStudyMode(session.mode);
-    setSessionDone(session.history.length);
+    setSessionDone(session.learningEvents?.length ?? session.history.length);
     setSessionClock(Date.now());
     setSessionOpen(true);
     const restored = restoredPresentation(
@@ -1878,6 +1879,7 @@ export default function OpoApp() {
         initialGrades,
       ),
       grading: "scores-v1" as const,
+      ...(mode === "learn" ? {learningEvents:[]} : {}),
       ...(tablePercentage ? { tablePercentage } : {}),
       label: sourceCollectionId
         ? reviewCollections(current.settings).find(
@@ -2060,6 +2062,30 @@ export default function OpoApp() {
     showSessionNext(next, current.cards);
   }
 
+  async function markCurrentLearning(mark: LearningMark) {
+    const current=stateRef.current, session=displayedCardSession(current);
+    if (!current || !session || !currentCard || !currentQueueItem || currentQueueItem.completed ||
+        reviewBusyRef.current || !matchesDisplayed(session) || !isAcquisition(session)) return;
+    const now=Date.now(), id=currentCard.id;
+    const next=markLearning(session,id,mark,displayedTurnRef.current,now);
+    if (next === session) return;
+    const queue=reviewQueue.map((q,i)=>i===reviewIndex?{...withTableAttempt(q),completed:true}:q);
+    // Persist the next position together with the choice; a reload cannot submit it twice.
+    next.presentation={...view, queue, index:queue.length, revealed:false, writtenResult:null, writtenAnswer:"",
+      tableAttempt:null, selectedOption:null, selectedOptions:[]};
+    const finished=next.items.every(i=>i.status==="remembered");
+    const stamp=next.updatedAt, eventId="session-"+uid();
+    reviewBusyRef.current=true; setReviewSaving(true);
+    const saved=await updateState(s=>({...s,settings:storeCardSession(s.settings,next),
+      studyTasks:finished && next.studyTaskId?s.studyTasks.map(t=>t.id===next.studyTaskId&&t.status==="pending"?
+        {...t,status:"done" as const, completedAt:stamp,completionNote:t.completionNote||"",_completionEventId:eventId}:t):s.studyTasks}));
+    reviewBusyRef.current=false; setReviewSaving(false);
+    if(!saved) return;
+    displayedTurnRef.current=next.turn;
+    setSessionDone(next.learningEvents!.length); setSessionClock(now);
+    displayQueue(queue,queue.length); showSessionNext(next,current.cards);
+  }
+
   function markCurrentUnknown() {
     if (!currentCard || currentQueueItem?.completed) return;
     const zeroResult = isWrittenCard(currentCard)
@@ -2110,6 +2136,7 @@ export default function OpoApp() {
     )
       return;
     if (!matchesDisplayed(session)) return;
+    if (isAcquisition(session)) return;
     const card = current.cards.find((c) => c.id === currentCard.id);
     const item = session.items.find((i) => i.id === card?.id);
     if (!card || !item || (!["new", "reinforce"].includes(item.status) && !pendingCheck(item))) return;
@@ -4036,6 +4063,7 @@ export default function OpoApp() {
             onNotes={() => openCardNotes(currentCard.id)}
             noteCount={cardNotes(state.settings, currentCard.id).length}
             learnMode={savedCardSession?.mode === "learn"}
+            onLearningMark={isAcquisition(savedCardSession) ? markCurrentLearning : undefined}
             confirmationTurn={!currentQueueItem?.completed && savedCardSession?.items.find(i => i.id === currentCard.id)?.confirmation === "pending"}
             suggestPractice={(savedCardSession?.mode === "learn" || savedCardSession?.mode === "recommended") && suggestFocusedPractice(grades.get(currentCard.id)?.recurrence)}
             onDerive={() => beginDerivedCard(currentCard.id)}

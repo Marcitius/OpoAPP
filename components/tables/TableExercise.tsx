@@ -34,6 +34,7 @@ export default function TableExercise({
   onChange,
   onCommit,
   onSelfAccept,
+  learningOnly,
   onSkip,
   readOnly = false,
   busy = false,
@@ -46,6 +47,7 @@ export default function TableExercise({
   percentage?: TablePercentage;
   onChange?: (attempt: TableAttempt) => void;
   onCommit?: (attempt: TableAttempt) => void;
+  learningOnly?: boolean;
   onSelfAccept?: (attempt: TableAttempt) => void;
   onSkip?: () => void;
   readOnly?: boolean;
@@ -119,20 +121,20 @@ export default function TableExercise({
           role="status"
           aria-label="Resultado de la tabla"
         >
-          <strong>{formatScore(result.score)} / 10</strong>
+          <strong>{learningOnly ? "Comprobación sin nota" : formatScore(result.score) + " / 10"}</strong>
           <span>
             {result.correct} aciertos · {result.incorrect} errores
             {result.blank ? ` · ${result.blank} sin responder` : ""}
           </span>
-          <small>
+          {!learningOnly && <small>
             {
               scoreGroups.find((group) => group.id === scoreGroup(result.score))
                 ?.label
             }
-          </small>
+          </small>}
         </div>
       )}
-      {first && (!result || attempt.practiceCount > 0) && (
+      {!learningOnly && first && (!result || attempt.practiceCount > 0) && (
         <p className="score-help">
           Práctica de refuerzo. Se conserva la primera nota de este intento:{" "}
           {formatScore(first.score)} / 10 ({first.percentage}% oculto).

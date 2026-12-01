@@ -1,4 +1,5 @@
 "use client";
+import LearningActions from "../review/LearningActions";
 import { useMemo } from "react";
 import ReviewSessionView, {
   type ReviewSessionProps,
@@ -53,11 +54,12 @@ export default function TableReview(props: ReviewSessionProps) {
           ? props.tablePercentage
           : undefined
       }
+      learningOnly={!!props.onLearningMark}
       onChange={props.onTableChange}
-      onCommit={(attempt) =>
+      onCommit={props.onLearningMark ? undefined : (attempt) =>
         props.onTableGrade?.(prepareTableGrade(props.card, attempt).evaluation)
       }
-      onSelfAccept={(attempt) =>
+      onSelfAccept={props.onLearningMark ? undefined : (attempt) =>
         props.onTableGrade?.(
           prepareTableGrade(props.card, attempt).evaluation,
           true,
@@ -73,10 +75,10 @@ export default function TableReview(props: ReviewSessionProps) {
           exerciseReviewed={reviewed}
           exercise={exercise}
           controls={
-            props.completed ? undefined : (
+            props.completed ? undefined : props.onLearningMark && reviewed ? <LearningActions onMark={props.onLearningMark} busy={props.busy}/> : (
               <>
                 {controls}
-                <small className="score-help">{props.gradeHint}</small>
+                {!props.onLearningMark && <small className="score-help">{props.gradeHint}</small>}
               </>
             )
           }

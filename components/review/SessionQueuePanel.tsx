@@ -161,7 +161,7 @@ export default function SessionQueuePanel({
       card={byCard.get(item.id)!}
       item={item}
       position={position}
-      label={label}
+      label={label ?? (session.learningEvents && item.status==="remembered" ? "Aprendida" : session.learningEvents && item.status==="reinforce" ? "Aprendiendo" : undefined)}
       move={moves.get(item.id)}
       folder={byFolder.get(byCard.get(item.id)!.folderId)}
     />
@@ -169,9 +169,8 @@ export default function SessionQueuePanel({
   const content = (
     <div className="session-queue-content">
       <p className="queue-explanation">
-        Orden previsto: cambia al responder. Las siguientes posiciones suponen
-        que vas aprobando.
-        {session.grading === "scores-v1" &&
+        {session.learningEvents ? "Orden previsto si marcas las siguientes como aprendidas. Las que sigas aprendiendo volverán después de otras tarjetas." : "Orden previsto: cambia al responder. Las siguientes posiciones suponen que vas aprobando."}
+        {!session.learningEvents && session.grading === "scores-v1" &&
           session.format !== "orthography" && (
             <>
               {" "}
@@ -182,7 +181,7 @@ export default function SessionQueuePanel({
           )}
       </p>
       <p className="queue-counts" role="status">
-        {model.approved.length} aprobadas ·{" "}
+        {model.approved.length} {session.learningEvents ? "aprendidas" : "aprobadas"} ·{" "}
         {model.total - model.approved.length} pendientes
       </p>
       {currentIds.some((id) => byCard.has(id) && byItem.has(id)) && (
@@ -233,10 +232,10 @@ export default function SessionQueuePanel({
         open={approvedOpen}
         onToggle={(event) => setApprovedOpen(event.currentTarget.open)}
       >
-        <summary>Aprobadas · {model.approved.length}</summary>
+        <summary>{session.learningEvents ? "Aprendidas" : "Aprobadas"} · {model.approved.length}</summary>
         {approvedOpen && (
           <>
-            <p>{session.mode === "learn" && !session.format ? "Las suficientes pueden volver una vez si hay separación. Siguen contando como aprobadas." : "Ya no se repiten en esta sesión."}</p>
+            <p>{session.mode === "learn" && !session.learningEvents && !session.format ? "Las suficientes pueden volver una vez si hay separación. Siguen contando como aprobadas." : "Ya no se repiten en esta sesión."}</p>
             <ul>
               {model.approved.slice(0, approvedLimit).map((item) => row(item))}
             </ul>
@@ -245,7 +244,7 @@ export default function SessionQueuePanel({
                 className="ux-link"
                 onClick={() => setApprovedLimit((value) => value + 30)}
               >
-                Mostrar más aprobadas
+                {session.learningEvents ? "Mostrar más aprendidas" : "Mostrar más aprobadas"}
               </button>
             )}
           </>

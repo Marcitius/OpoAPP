@@ -6,6 +6,7 @@ import {
   validReviewScore,
   scoreGroup,
 } from "../memory/grades";
+import type { LearningEvent } from "../memory/acquisition";
 import { savedCardSessions } from "../memory/checkpoint";
 import { sessionSummary } from "../memory/session";
 
@@ -46,7 +47,7 @@ function path(
   }
   return names;
 }
-export const chatgptStudyInstructions = `Analiza este informe de OpoGC usando sus datos. Distingue el recuerdo inicial del refuerzo inmediato: aprobar después de repetir no demuestra retención entre días. No promedies todos los intentos ni confundas intentos con tarjetas distintas. La media toma la primera valoración de cada sesión nueva, aunque empiece poco después de otra; comprueba el tiempo entre sesiones para distinguir familiaridad reciente y retención. Las categorías aportan sus valores centrales y las notas numéricas antiguas conservan su valor exacto. Usa la nota media de recuerdo, la última nota inicial y el historial disponible para detectar debilidades y errores recurrentes. Distingue las notas de autoevaluación de la corrección objetiva de tests y respuestas escritas. En tablas mudas la nota es objetiva, de 0 a 10, y se calcula solo sobre las celdas ocultas. Considera su porcentaje de ocultación al comparar resultados; los reintentos guardados como práctica no sustituyen la primera nota. No interpretes el tiempo con una tarjeta abierta como tiempo activo. Si contiene contexto de planificación, propón prioridades según los pendientes y las sesiones abiertas. Antes de asignar tiempos pregunta mi disponibilidad. Una nota con scoreSource self-reviewed fue aceptada explícitamente por el estudiante como 10/10; no es un acierto automático. Consulta answerGiven.selfReview y los criterios/celdas para conocer la corrección original. Las notas son observaciones opcionales del estudiante: no son respuestas evaluadas ni resultados. Considera las notas resueltas como antecedentes y las pendientes como dificultades declaradas. Las tarjetas derivadas trabajan una parte de la tarjeta de origen y tienen resultados independientes. La práctica guiada al crear una derivada no aporta nota media ni demuestra retención a largo plazo. Señala datos que faltan; no inventes actividad ni resultados.`;
+export const chatgptStudyInstructions = `Analiza este informe de OpoGC usando sus datos. Distingue el recuerdo inicial del refuerzo inmediato: aprobar después de repetir no demuestra retención entre días. No promedies todos los intentos ni confundas intentos con tarjetas distintas. La media toma la primera valoración de cada sesión nueva, aunque empiece poco después de otra; comprueba el tiempo entre sesiones para distinguir familiaridad reciente y retención. Las categorías aportan sus valores centrales y las notas numéricas antiguas conservan su valor exacto. Usa la nota media de recuerdo, la última nota inicial y el historial disponible para detectar debilidades y errores recurrentes. Distingue las notas de autoevaluación de la corrección objetiva de tests y respuestas escritas. En tablas mudas la nota es objetiva, de 0 a 10, y se calcula solo sobre las celdas ocultas. Considera su porcentaje de ocultación al comparar resultados; los reintentos guardados como práctica no sustituyen la primera nota. No interpretes el tiempo con una tarjeta abierta como tiempo activo. Si contiene contexto de planificación, propón prioridades según los pendientes y las sesiones abiertas. Antes de asignar tiempos pregunta mi disponibilidad. Una nota con scoreSource self-reviewed fue aceptada explícitamente por el estudiante como 10/10; no es un acierto automático. Consulta answerGiven.selfReview y los criterios/celdas para conocer la corrección original. Las notas son observaciones opcionales del estudiante: no son respuestas evaluadas ni resultados. Considera las notas resueltas como antecedentes y las pendientes como dificultades declaradas. Las tarjetas derivadas trabajan una parte de la tarjeta de origen y tienen resultados independientes. La práctica guiada al crear una derivada no aporta nota media ni demuestra retención a largo plazo. learningActivity registra Aprendiendo/Aprendida sin notas: no representa suspensos, aciertos de repaso ni retención demostrada. Señala datos que faltan; no inventes actividad ni resultados.`;
 export function dailyReport(
   state: AppState,
   date: string,
@@ -185,7 +186,20 @@ export function dailyReport(
         Number.isFinite(Date.parse(value.finishedAt)) &&
         dayInZone(value.finishedAt, timeZone) === date,
     )
-    .map(([, value]) => value);
+    .map(([, {learningEvents: _events, ...value}]) => value);
+  const learningActivity: {sessionId:string;cardId:string;at:string;mark:LearningEvent["mark"];question:string}[]=[];
+  const sessions = new Map<string,{id:string;learningEvents?:LearningEvent[]}>();
+  for (const s of savedCardSessions(state.settings)) sessions.set(s.id,s);
+  for (const [k,v] of Object.entries(state.settings))
+    if (k.startsWith("finishedCardSession:") && v?.id && Array.isArray(v.learningEvents)) sessions.set(v.id,v as {id:string;learningEvents:LearningEvent[]});
+  for (const s of sessions.values()) {
+    if (!Array.isArray(s.learningEvents)) continue;
+    for (const e of s.learningEvents) {
+      if (!e || !["learning","learned"].includes(e.mark) || !Number.isFinite(Date.parse(e.at)) || dayInZone(e.at,timeZone)!==date) continue;
+      learningActivity.push({sessionId:s.id,cardId:e.cardId,at:e.at,mark:e.mark,question:plainRichText(byCard.get(e.cardId)?.front ?? "")});
+    }
+  }
+  learningActivity.sort((a,b)=>a.at.localeCompare(b.at));
   const currentIndex = planning ? gradeIndex(state.reviews) : null;
   const latestStudy = new Map<string, AppState["studyTasks"][number]>();
   [...state.studyTasks]
@@ -198,13 +212,16 @@ export function dailyReport(
     format: "opogc-daily-study",
     version: 1,
     gradingPolicy: "first-per-card-session-v2",
-    appVersion: "15.9.0",
+    appVersion: "15.10.0",
+    learningActivity,
     date,
     timeZone,
     dayBoundary: "00:00 inclusive to next local 00:00 exclusive",
     generatedAt: now.toISOString(),
     summary: {
       distinctCards: cards.length,
+      learningActions:learningActivity.length,
+      distinctLearningCards:new Set(learningActivity.map(e=>e.cardId)).size,
       attempts: attempts.length,
       recallEvaluations: attempts.filter((r) => r.scoreKind === "recall")
         .length,

@@ -1,3 +1,16 @@
+# OpoGC v15.10 — Aprender sin nota
+
+**Biblioteca → tu tema → Aprender este tema**. Intenta responder y dale la vuelta. Si acabas de leer la solución o aún te falta una parte, pulsa **Aprendiendo**. Cuando logres decirla sin mirar, pulsa **Aprendida**. No necesitas suspender una tarjeta por desconocerla.
+
+- **Aprendiendo** conserva la tarjeta entre las pendientes. Se intercala con tarjetas distintas que hayas contestado, no mide minutos ni cuenta las tarjetas que pasas. En un tema de 69, deja al menos 14 distintas entre dos apariciones. Si se agota la cola antes, puedes guardar la sesión o elegir «Volver a intentar pendientes», incluso para una sola tarjeta.
+- **Aprendida** la retira de esa sesión. No equivale a dominarla para siempre ni cambia la fecha FSRS. Cuando quieras medir el recuerdo, entra en **Repasar**, donde sí se mantienen las notas.
+- Las sesiones de aprendizaje nuevas, incluidas las iniciadas con una selección por notas, funcionan así. Las sesiones de Aprender creadas en la v15.9 conservan su política hasta que las cierres. Puedes guardar una de ellas y empezar otra sin perderla. Ortografía continúa con su flujo de fallos.
+- Tests, respuestas escritas y tablas conservan su corrección como ayuda mientras aprendes. Tus dos opciones no puntúan, no cuentan como fallo recurrente y no modifican las notas anteriores. El informe diario separa las marcas en `learningActivity`. La sesión conserva las marcas al pausar y guarda este registro al finalizar, sin migración SQL.
+
+**Actualizar desde v15.9:** copia el contenido de `actualizar/` a la raíz del proyecto y despliega con la configuración que ya usas. Este ZIP es un parche del proyecto, no una copia JSON de tus datos.
+
+---
+
 # OpoGC v15.9 — Aprender con refuerzo espaciado
 
 **Biblioteca → entra en un tema → Aprender este tema.** Si una tarjeta se te olvida en días diferentes, tendrá más prioridad al volver al tema que otra con la misma media que repetiste varias veces una tarde. Si después la recuerdas al primer intento, esa prioridad disminuye.

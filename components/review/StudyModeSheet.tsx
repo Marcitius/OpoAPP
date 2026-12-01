@@ -113,7 +113,7 @@ export default function StudyModeSheet({
             [
               "learn",
               "Aprender",
-              orthography ? "Con refuerzo de las tarjetas que te cuesten." : "Primero las que más olvidas. Las suficientes pueden volver una vez.",
+              orthography ? "Con refuerzo de las tarjetas que te cuesten." : "Practica sin nota. Marca Aprendiendo para repetir o Aprendida para pasar a otra.",
             ],
             [
               "random",

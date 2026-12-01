@@ -1,3 +1,4 @@
+import { isAcquisition, nextLearningItem, type LearningEvent } from "./acquisition";
 import { validScore } from "./grades";
 import {
   automaticFailureLimit,
@@ -49,6 +50,7 @@ export interface SessionPresentation {
   orthographySelected: string[];
 }
 export interface CardSession {
+  learningEvents?: LearningEvent[];
   tablePercentage?: import("../tables/model").TablePercentage;
   grading?: "scores-v1";
   priorityBasis?: "recall-at-start";
@@ -138,7 +140,7 @@ export function sessionSummary(session: CardSession) {
       (i) => i.status === "weak" || i.status === "reinforce",
     ).length,
     skipped: session.items.filter((i) => i.status === "skipped").length,
-    responses: session.history.length,
+    responses: isAcquisition(session) ? session.learningEvents!.length : session.history.length,
   };
 }
 // Session spacing is measured in distinct other cards, independently of FSRS dates.
@@ -156,6 +158,10 @@ export function nextSessionCard(
   const s = upgradeCardSession(session);
   const existing = new Set(cards.map((c) => c.id));
   const available = s.items.filter((i) => existing.has(i.id));
+  if (isAcquisition(s)) {
+    const item = nextLearningItem(s, available);
+    return item ? {kind:"card",id:item.id} : {kind:"complete"};
+  }
   if (s.grading === "scores-v1") {
     const item = nextScoredItem(s, available);
     return item ? { kind: "card", id: item.id } : { kind: "complete" };
@@ -205,6 +211,7 @@ export function answerSession(
     score <= 10;
   if (score !== undefined && !validScore(score) && !tableScore)
     throw new Error("Nota inválida");
+  if (isAcquisition(session)) return session;
   if (session.history.some((r) => r.reviewId === reviewId)) return session;
   if (session.format === "orthography")
     return legacyAnswerSession(session, card, rating, reviewId, now);

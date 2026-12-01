@@ -1,3 +1,4 @@
+import { isAcquisition, markLearning } from "./acquisition";
 import type { Card } from "../study/legacy";
 import { comparePending, pendingCheck } from "./reinforcement";
 import {
@@ -30,6 +31,8 @@ export function previewSessionQueue(
     const card = byCard.get(id)!;
     if (source.format === "orthography") {
       cursor = skipSessionCard(cursor, id, now);
+    } else if (isAcquisition(source)) {
+      cursor = markLearning(cursor,id,"learned",cursor.turn,now);
     } else {
       cursor = answerSession(
         cursor,
