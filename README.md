@@ -1,4 +1,14 @@
-# OpoGC v15.10 — Aprender sin nota
+# OpoGC v15.11 — Agenda
+
+En **Hoy → Agenda** puedes consultar el siguiente bloque pendiente del día y abrir tu horario. También está en **Más → Agenda**. Elige un día en el selector, toca un círculo para marcar el bloque o toca su título para editarlo. El contador al pie incluye todos los días del plan.
+
+- **A mano:** pulsa **Crear un plan → Añadir bloque**. Puedes cambiar la fecha o las horas de cualquier bloque; se colocará en su nueva posición.
+- **Desde ChatGPT:** pulsa **Importar desde ChatGPT → Copiar instrucciones para ChatGPT**. Pega la respuesta o abre su archivo JSON. Puedes recorrer los días en la vista previa antes de guardar. Si ya hay un plan, encontrarás la importación en **•••**.
+- **Actualizar desde v15.10:** sigue `COMIENZA-AQUI.txt`. No hay cambios de esquema ni es necesario reinstalar la PWA. El fichero de ejemplo de la grabación es opcional; la actualización no añade planes a tu cuenta.
+
+Más detalles de formato, progreso e informe: [Guía de la agenda](docs/AGENDA-V15.11.md).
+
+## Novedades anteriores · OpoGC v15.10 — Aprender sin nota
 
 **Biblioteca → tu tema → Aprender este tema**. Intenta responder y dale la vuelta. Si acabas de leer la solución o aún te falta una parte, pulsa **Aprendiendo**. Cuando logres decirla sin mirar, pulsa **Aprendida**. No necesitas suspender una tarjeta por desconocerla.
 

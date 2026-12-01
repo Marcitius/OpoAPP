@@ -6,6 +6,7 @@ import {
   validReviewScore,
   scoreGroup,
 } from "../memory/grades";
+import { readAgenda } from "../agenda/model";
 import type { LearningEvent } from "../memory/acquisition";
 import { savedCardSessions } from "../memory/checkpoint";
 import { sessionSummary } from "../memory/session";
@@ -47,7 +48,7 @@ function path(
   }
   return names;
 }
-export const chatgptStudyInstructions = `Analiza este informe de OpoGC usando sus datos. Distingue el recuerdo inicial del refuerzo inmediato: aprobar después de repetir no demuestra retención entre días. No promedies todos los intentos ni confundas intentos con tarjetas distintas. La media toma la primera valoración de cada sesión nueva, aunque empiece poco después de otra; comprueba el tiempo entre sesiones para distinguir familiaridad reciente y retención. Las categorías aportan sus valores centrales y las notas numéricas antiguas conservan su valor exacto. Usa la nota media de recuerdo, la última nota inicial y el historial disponible para detectar debilidades y errores recurrentes. Distingue las notas de autoevaluación de la corrección objetiva de tests y respuestas escritas. En tablas mudas la nota es objetiva, de 0 a 10, y se calcula solo sobre las celdas ocultas. Considera su porcentaje de ocultación al comparar resultados; los reintentos guardados como práctica no sustituyen la primera nota. No interpretes el tiempo con una tarjeta abierta como tiempo activo. Si contiene contexto de planificación, propón prioridades según los pendientes y las sesiones abiertas. Antes de asignar tiempos pregunta mi disponibilidad. Una nota con scoreSource self-reviewed fue aceptada explícitamente por el estudiante como 10/10; no es un acierto automático. Consulta answerGiven.selfReview y los criterios/celdas para conocer la corrección original. Las notas son observaciones opcionales del estudiante: no son respuestas evaluadas ni resultados. Considera las notas resueltas como antecedentes y las pendientes como dificultades declaradas. Las tarjetas derivadas trabajan una parte de la tarjeta de origen y tienen resultados independientes. La práctica guiada al crear una derivada no aporta nota media ni demuestra retención a largo plazo. learningActivity registra Aprendiendo/Aprendida sin notas: no representa suspensos, aciertos de repaso ni retención demostrada. Señala datos que faltan; no inventes actividad ni resultados.`;
+export const chatgptStudyInstructions = `Analiza este informe de OpoGC usando sus datos. Distingue el recuerdo inicial del refuerzo inmediato: aprobar después de repetir no demuestra retención entre días. No promedies todos los intentos ni confundas intentos con tarjetas distintas. La media toma la primera valoración de cada sesión nueva, aunque empiece poco después de otra; comprueba el tiempo entre sesiones para distinguir familiaridad reciente y retención. Las categorías aportan sus valores centrales y las notas numéricas antiguas conservan su valor exacto. Usa la nota media de recuerdo, la última nota inicial y el historial disponible para detectar debilidades y errores recurrentes. Distingue las notas de autoevaluación de la corrección objetiva de tests y respuestas escritas. En tablas mudas la nota es objetiva, de 0 a 10, y se calcula solo sobre las celdas ocultas. Considera su porcentaje de ocultación al comparar resultados; los reintentos guardados como práctica no sustituyen la primera nota. No interpretes el tiempo con una tarjeta abierta como tiempo activo. Si contiene contexto de planificación, propón prioridades según los pendientes y las sesiones abiertas. Antes de asignar tiempos pregunta mi disponibilidad. Una nota con scoreSource self-reviewed fue aceptada explícitamente por el estudiante como 10/10; no es un acierto automático. Consulta answerGiven.selfReview y los criterios/celdas para conocer la corrección original. Las notas son observaciones opcionales del estudiante: no son respuestas evaluadas ni resultados. Considera las notas resueltas como antecedentes y las pendientes como dificultades declaradas. Las tarjetas derivadas trabajan una parte de la tarjeta de origen y tienen resultados independientes. La práctica guiada al crear una derivada no aporta nota media ni demuestra retención a largo plazo. learningActivity registra Aprendiendo/Aprendida sin notas: no representa suspensos, aciertos de repaso ni retención demostrada. En agendaDelDia y planningContext.agenda hay bloques planificados: done indica que el usuario los ha marcado, no que haya completado repasos de tarjetas. No sumes automáticamente sus horas al tiempo activo. Señala datos que faltan; no inventes actividad ni resultados.`;
 export function dailyReport(
   state: AppState,
   date: string,
@@ -66,6 +67,7 @@ export function dailyReport(
   const reviews = history.filter(
     (r) => dayInZone(r.reviewedAt, timeZone) === date,
   );
+  const agenda=readAgenda(state.settings);
   const notes = cardNotes(state.settings);
   const notesActivity = noteEvents(state.settings).filter(
     (e) =>
@@ -212,7 +214,8 @@ export function dailyReport(
     format: "opogc-daily-study",
     version: 1,
     gradingPolicy: "first-per-card-session-v2",
-    appVersion: "15.10.0",
+    appVersion: "15.11.0",
+    agendaDelDia:agenda.entries.filter(b=>b.date===date),
     learningActivity,
     date,
     timeZone,
@@ -255,6 +258,7 @@ export function dailyReport(
     ...(planning
       ? {
           planningContext: {
+            agenda:{planes:agenda.plans,bloquesPrevistos:agenda.entries.filter(b=>b.date>=date)},
             asOf: now.toISOString(),
             scope: "current-state-at-export",
             dueCards: state.cards

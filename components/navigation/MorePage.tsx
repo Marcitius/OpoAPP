@@ -15,6 +15,7 @@ export default function MorePage({
     {
       label: "TU MATERIAL",
       items: [
+        { icon:"agenda", title:"Agenda", copy:"Tu horario de estudio, día a día", action:()=>onNavigate("agenda") },
         {
           icon: "study",
           title: "Material de estudio",

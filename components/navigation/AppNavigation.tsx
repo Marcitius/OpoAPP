@@ -1,6 +1,7 @@
 import packageInfo from "../../package.json";
 import Icon from "../shared/Icon";
 export type AppTab =
+  | "agenda"
   | "today"
   | "study"
   | "review"
@@ -26,7 +27,7 @@ export default function AppNavigation({
   onNavigate: (tab: AppTab) => void;
   status: string;
 }) {
-  const active = ["organize", "study", "psych", "material"].includes(tab)
+  const active = ["organize", "study", "psych", "material", "agenda"].includes(tab)
     ? "more"
     : tab;
   const links = items.map((item) => (

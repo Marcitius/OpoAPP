@@ -1,3 +1,10 @@
+## 15.11.0 — 2026-12-01
+
+- Agenda integrada en Hoy y Más: horario por día, materia y detalle por bloque, colores por actividad y progreso del plan completo.
+- Creación y edición manual, cambio de día y hora, aviso por solapamiento, varios planes y confirmación de borrado.
+- Importación desde ChatGPT por texto o archivo JSON, con instrucciones copiables, vista previa y detección de planes ya importados.
+- El informe diario distingue bloques marcados y actividad medida. Cada bloque se persiste por separado mediante la sincronización y la copia de seguridad existentes. Sin migraciones ni cambios en el algoritmo de memoria.
+
 ## 15.10.0 — 2026-12-01
 
 - Dos opciones para las nuevas sesiones de Aprender: Aprendiendo y Aprendida. La primera vuelve con distancia, la segunda termina la tarjeta. Práctica manual para selecciones pequeñas.

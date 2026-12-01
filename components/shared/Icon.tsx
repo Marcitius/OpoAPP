@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 const paths: Record<string, string> = {
+  agenda:"M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1ZM8 3v4m8-4v4M4 10h16m-12 4h3m2 0h3",
   queue: "M4 6h16M4 12h16M4 18h16",
   today: "m3 10 9-7 9 7M5 9v11h5v-6h4v6h5V9",
   study: "M12 5C8 3 4 4 3 5v14c3-2 6-2 9 0 3-2 6-2 9 0V5c-3-2-6-2-9 0v14",

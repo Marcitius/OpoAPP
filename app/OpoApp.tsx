@@ -158,6 +158,8 @@ import LibraryActions from "../components/library/LibraryActions";
 import AppNavigation, {
   type AppTab,
 } from "../components/navigation/AppNavigation";
+import TodayAgenda from "../components/agenda/TodayAgenda";
+import AgendaPage from "../components/agenda/AgendaPage";
 import MorePage from "../components/navigation/MorePage";
 const MaterialPage = lazy(() => import("../components/material/MaterialPage"));
 import { saveMaterial } from "../lib/material/model";
@@ -237,6 +239,7 @@ export default function OpoApp() {
   const engine = useEngine();
   const stateRef = useRef<AppState | null>(null);
   useStableOverlaySurfaces();
+  const [agendaFrom, setAgendaFrom] = useState<AppTab>("today");
   const [tab, setTab] = useState<AppTab>("today");
   const [studyView, setStudyView] = useState<StudyView>("today");
   const [studyQueueMode, setStudyQueueMode] =
@@ -432,6 +435,7 @@ export default function OpoApp() {
   }
 
   function navigate(next: AppTab) {
+    if(next==="agenda")setAgendaFrom(tab==="more"?"more":"today");
     setTab(next);
     window.scrollTo({ top: 0, behavior: "instant" });
   }
@@ -2912,6 +2916,7 @@ export default function OpoApp() {
             className={`ux-topbar ${tab === "today" ? "today-topbar" : ""}`}
           >
             <div>
+              {tab==="agenda" && <button className="ux-link" onClick={()=>navigate(agendaFrom)}><Icon name="back" size={17}/>{agendaFrom==="more"?"Más":"Hoy"}</button>}
               {["organize", "psych", "study", "material"].includes(tab) && (
                 <button className="ux-link" onClick={() => navigate("more")}>
                   <Icon name="back" size={17} />
@@ -2926,6 +2931,7 @@ export default function OpoApp() {
                 <h1>
                   {
                     {
+                      agenda: "Agenda",
                       study: "Estudiar",
                       review: "Repasar",
                       progress: "Progreso",
@@ -2971,6 +2977,7 @@ export default function OpoApp() {
             )}
           {tab === "today" && (
             <TodayPage
+              agenda={<TodayAgenda settings={state.settings} onOpen={()=>navigate("agenda")}/>}
               reviewPending={
                 dueCards.length + orthographyDue + reviewTreeDue.length
               }
@@ -3121,6 +3128,7 @@ export default function OpoApp() {
               />
             </Suspense>
           )}
+          {tab==="agenda" && <AgendaPage settings={state.settings} save={f=>updateState(s=>({...s,settings:f(s.settings)}))}/>}
           {tab === "more" && (
             <MorePage
               onNavigate={(next) => {

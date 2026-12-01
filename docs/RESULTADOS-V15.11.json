@@ -1,0 +1,39 @@
+{
+  "version": "15.11.0",
+  "typecheck": "OK",
+  "build": "OK",
+  "unit": {
+    "tests": 218,
+    "pass": 218,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "chromium": {
+    "tests": 28,
+    "passed": 28,
+    "specs": [
+      "agenda",
+      "acquisition",
+      "grades-report"
+    ],
+    "agendaViewports": [
+      "360x800",
+      "390x844",
+      "430x932",
+      "768x1024",
+      "1024x768",
+      "1366x768",
+      "1920x1080"
+    ]
+  },
+  "cobertura": [
+    "Importación por archivo y texto, validación, vista previa, cancelar y volver a importar",
+    "Crear y editar manualmente, mover de día, completar, eliminar, varios planes y recarga",
+    "Cuenta aislada en el almacenamiento local, cola offline, copia y restauración",
+    "Intercambio simulado de bloques entre dos copias y reimportación después de eliminar",
+    "Informe: separación entre bloques previstos y actividad real",
+    "Sin regresiones en las pruebas seleccionadas de Aprender, notas e informes"
+  ],
+  "limites": "Chromium local y dispositivos simulados. Sin pruebas físicas de Safari/iOS, despliegue ni acceso a Supabase de producción."
+}

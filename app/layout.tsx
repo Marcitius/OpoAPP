@@ -5,6 +5,7 @@ import PwaManager from "../components/PwaManager";
 import "./globals.css";
 import "./account.css";
 import "./mobile-ux.css";
+import "./agenda.css";
 import "./material.css";
 import "./card-editor.css";
 import "./table-cards.css";

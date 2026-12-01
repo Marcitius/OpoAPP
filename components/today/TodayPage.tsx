@@ -7,6 +7,7 @@ export interface PriorityItem {
   onStart: () => void;
 }
 interface Props {
+  agenda?: import("react").ReactNode;
   reviewPending: number;
   cardPending: number;
   reviewDone: number;
@@ -98,6 +99,7 @@ export default function TodayPage(p: Props) {
           <Icon name="arrow" />
         </button>
       </div>
+      {p.agenda}
       <section className="priority-section">
         <div className="ux-section-head">
           <h2>Prioridad de hoy</h2>

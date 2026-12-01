@@ -1,0 +1,192 @@
+{
+  "titulo": "Planificación de miércoles a domingo",
+  "nota": "Margen hasta las 19:30 para terminar bloques que se alarguen, descansar o realizar repasos adicionales. No es obligatorio utilizarlo.",
+  "dias": [
+    {
+      "fecha": "2026-12-02",
+      "bloques": [
+        {
+          "inicio": "08:00",
+          "fin": "13:00",
+          "titulo": "Academia",
+          "detalle": "Unión Europea",
+          "tipo": "academia"
+        },
+        {
+          "inicio": "15:00",
+          "fin": "16:15",
+          "titulo": "Convenio de Roma",
+          "detalle": "Aprendizaje",
+          "tipo": "estudio"
+        },
+        {
+          "inicio": "16:30",
+          "fin": "17:30",
+          "titulo": "Comité Europeo de Derechos Sociales y Comisario",
+          "detalle": "Aprendizaje",
+          "tipo": "estudio"
+        },
+        {
+          "inicio": "17:45",
+          "fin": "18:45",
+          "titulo": "TEDH",
+          "detalle": "Repaso de tarjetas y recuperación activa",
+          "tipo": "repaso"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-03",
+      "bloques": [
+        {
+          "inicio": "07:00",
+          "fin": "09:00",
+          "titulo": "Carta de Turín",
+          "detalle": "Aprendizaje de los contenidos subrayados",
+          "tipo": "estudio"
+        },
+        {
+          "inicio": "09:30",
+          "fin": "11:30",
+          "titulo": "Ley 39/2015",
+          "detalle": "Actos administrativos, eficacia y notificaciones",
+          "tipo": "repaso"
+        },
+        {
+          "inicio": "11:45",
+          "fin": "13:15",
+          "titulo": "Ley 39/2015",
+          "detalle": "Obligaciones de las AAPP y relaciones con el ciudadano",
+          "tipo": "repaso"
+        },
+        {
+          "inicio": "15:30",
+          "fin": "17:30",
+          "titulo": "Unión Europea",
+          "detalle": "Historia, tratados, fechas y aspectos generales",
+          "tipo": "estudio"
+        },
+        {
+          "inicio": "17:45",
+          "fin": "18:15",
+          "titulo": "Razonamiento verbal 3",
+          "detalle": "Repaso de vocabulario",
+          "tipo": "psicotecnicos"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-04",
+      "bloques": [
+        {
+          "inicio": "07:00",
+          "fin": "09:00",
+          "titulo": "Tratado de la Unión Europea",
+          "detalle": "Aprendizaje",
+          "tipo": "estudio"
+        },
+        {
+          "inicio": "09:30",
+          "fin": "11:30",
+          "titulo": "Constitución",
+          "detalle": "Título Preliminar y Título I",
+          "tipo": "repaso"
+        },
+        {
+          "inicio": "11:45",
+          "fin": "13:15",
+          "titulo": "Constitución",
+          "detalle": "Corona y Cortes Generales",
+          "tipo": "repaso"
+        },
+        {
+          "inicio": "15:30",
+          "fin": "17:30",
+          "titulo": "Tratado de la Unión Europea",
+          "detalle": "Continuación del aprendizaje",
+          "tipo": "estudio"
+        },
+        {
+          "inicio": "17:45",
+          "fin": "18:15",
+          "titulo": "Convenio de Roma y Carta de Turín",
+          "detalle": "Primer repaso sin consultar el temario",
+          "tipo": "repaso"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-05",
+      "bloques": [
+        {
+          "inicio": "07:00",
+          "fin": "09:00",
+          "titulo": "TUE / TFUE",
+          "detalle": "Terminar el TUE o comenzar el TFUE",
+          "tipo": "estudio"
+        },
+        {
+          "inicio": "09:30",
+          "fin": "11:30",
+          "titulo": "Ley 39/2015",
+          "detalle": "Iniciación, ordenación e instrucción del procedimiento",
+          "tipo": "repaso"
+        },
+        {
+          "inicio": "11:45",
+          "fin": "13:15",
+          "titulo": "Ley 39/2015",
+          "detalle": "Finalización del procedimiento",
+          "tipo": "repaso"
+        },
+        {
+          "inicio": "15:30",
+          "fin": "17:30",
+          "titulo": "TFUE",
+          "detalle": "Aprendizaje",
+          "tipo": "estudio"
+        },
+        {
+          "inicio": "17:45",
+          "fin": "18:15",
+          "titulo": "Psicotécnicos",
+          "detalle": "Ejercicios generales",
+          "tipo": "psicotecnicos"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-06",
+      "bloques": [
+        {
+          "inicio": "07:00",
+          "fin": "09:00",
+          "titulo": "TFUE",
+          "detalle": "Aprendizaje",
+          "tipo": "estudio"
+        },
+        {
+          "inicio": "09:30",
+          "fin": "11:30",
+          "titulo": "Ley 40/2015",
+          "detalle": "Competencias, órganos colegiados, abstención y recusación",
+          "tipo": "repaso"
+        },
+        {
+          "inicio": "11:45",
+          "fin": "13:15",
+          "titulo": "Ley 40/2015",
+          "detalle": "Potestad sancionadora y responsabilidad patrimonial",
+          "tipo": "repaso"
+        },
+        {
+          "inicio": "15:30",
+          "fin": "16:30",
+          "titulo": "AGE e iniciativa legislativa",
+          "detalle": "Consolidación de lo estudiado el martes",
+          "tipo": "repaso"
+        }
+      ]
+    }
+  ]
+}

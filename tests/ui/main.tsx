@@ -27,6 +27,7 @@ import AccountScreen from "../../components/account/AccountScreen";
 import "../../app/globals.css";
 import "../../app/account.css";
 import "../../app/mobile-ux.css";
+import "../../app/agenda.css";
 import "../../app/material.css";
 import "../../app/card-editor.css";
 import "../../app/table-cards.css";
