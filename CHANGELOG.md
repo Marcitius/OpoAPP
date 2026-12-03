@@ -1,3 +1,9 @@
+## 15.11.1 — 2026-12-03
+
+- El selector de Agenda abre un calendario mensual con semanas de lunes a domingo, indicadores de días con bloques y acceso a hoy. La vista real y la vista previa permiten elegir cualquier fecha. Añadir bloque toma la fecha seleccionada, sin crear registros para los días vacíos.
+- El prompt de importación solicita un único bloque de código JSON y especifica fechas reales por día. Se conserva el formato y la detección de planes ya importados.
+- El editor de bloques en móvil mantiene la página de fondo fija, el encabezado visible y un solo desplazamiento interior. El ajuste al teclado se aplica también a los campos de texto y los editores con formato en toda la aplicación.
+
 ## 15.11.0 — 2026-12-01
 
 - Agenda integrada en Hoy y Más: horario por día, materia y detalle por bloque, colores por actividad y progreso del plan completo.

@@ -43,13 +43,20 @@ export const duration = (n: number) =>
   ).trim();
 export const localDay = (now = new Date()) =>
   new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Madrid" }).format(now);
+const shortDay = new Intl.DateTimeFormat("es-ES", {
+  timeZone: "UTC",
+  weekday: "long",
+  day: "numeric",
+});
+const fullDay = new Intl.DateTimeFormat("es-ES", {
+  timeZone: "UTC",
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
 export function dayName(d: string, full = false) {
-  const s = new Intl.DateTimeFormat("es-ES", {
-    timeZone: "UTC",
-    weekday: "long",
-    day: "numeric",
-    ...(full ? { month: "long", year: "numeric" } : {}),
-  })
+  const s = (full ? fullDay : shortDay)
     .format(new Date(d + "T12:00:00Z"))
     .replace(",", "");
   return s.charAt(0).toUpperCase() + s.slice(1);
@@ -162,7 +169,7 @@ export function parseAgenda(raw: string): Draft {
     );
   } catch {
     throw Error(
-      "No se reconoce el JSON. Copia la respuesta completa de ChatGPT.",
+      "No se reconoce el JSON. Copia el bloque JSON completo de ChatGPT.",
     );
   }
   if (
@@ -208,8 +215,17 @@ export function parseAgenda(raw: string): Draft {
   }
   return { title, note, blocks: orderBlocks(blocks) };
 }
-export const importPrompt =
-  'Convierte el plan de estudio que te facilito en una agenda para OpoGC. Devuelve únicamente JSON válido con esta estructura: {"titulo":"Mi planificación","nota":"","dias":[{"fecha":"2026-12-02","bloques":[{"inicio":"15:00","fin":"16:15","titulo":"Convenio de Roma","detalle":"Aprendizaje","tipo":"estudio"}]}]}. Este bloque es solo un ejemplo de formato. Conserva mis fechas, horarios, materias y detalles; si falta una fecha u hora, pregúntamela. Usa fechas AAAA-MM-DD y horas HH:MM de 24 horas. Tipos: estudio, repaso, academia, psicotecnicos, descanso u otro. Cada bloque termina el mismo día y después del inicio. No inventes actividades ni rellenes los huecos libres.';
+export function agendaImportPrompt(reference = localDay()) {
+  return [
+    "Convierte mi plan de estudio en una agenda para el calendario de OpoGC. Devuelve un único bloque de código Markdown etiquetado json: abre con tres acentos graves seguidos de json y cierra con tres acentos graves. No añadas texto fuera del bloque. Dentro, escribe JSON válido con comillas dobles.",
+    "Cada elemento de dias corresponde a un día real del calendario. Usa una fecha completa AAAA-MM-DD en dias[].fecha, nunca etiquetas como «jueves» o «Día 1». Agrupa los bloques de una misma fecha. El calendario ya muestra el día de la semana: no hace falta escribirlo en el título. Deja los días libres sin entradas.",
+    "Fecha de referencia en España: " +
+      reference +
+      ". Conserva todas las fechas y horas del plan. Usa la referencia solo si el plan expresa fechas relativas; si una fecha es ambigua, no coincide con su día de la semana o faltan datos imprescindibles, pide aclaración antes de generar la agenda.",
+    'Ejemplo de estructura (no sustituyas mis datos por los del ejemplo): {"titulo":"Mi planificación","nota":"","dias":[{"fecha":"2026-12-02","bloques":[{"inicio":"15:00","fin":"16:15","titulo":"Convenio de Roma","detalle":"Aprendizaje","tipo":"estudio"}]}]}.',
+    "Conserva las materias y detalles. Horas HH:MM de 24 horas. Cada bloque termina el mismo día y después del inicio. Tipos: estudio, repaso, academia, psicotecnicos, descanso u otro. No inventes actividades ni rellenes los huecos libres.",
+  ].join("\n\n");
+}
 export async function signature(d: Draft) {
   return Array.from(
     new Uint8Array(

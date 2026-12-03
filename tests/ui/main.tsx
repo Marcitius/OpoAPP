@@ -1,3 +1,4 @@
+import {AppViewport} from "../../components/shared/useAppViewport";
 // UI-only fixture: real v10 IndexedDB, differences and projection; no fixture data is compiled into the application.
 import React, { Profiler, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -34,6 +35,7 @@ import "../../app/table-cards.css";
 import "../../app/study-tools.css";
 import "../../app/card-context.css";
 import "../../app/appearance.css";
+import "../../app/keyboard.css";
 import { watchAppearance } from "../../components/navigation/appearance";
 watchAppearance();
 const user = "ux-fixture-a",
@@ -655,6 +657,7 @@ createRoot(document.getElementById("root")!).render(
       >
         <OpoApp />
       </Profiler>
+      <AppViewport />
       <QAAccount />
       <QAOverlayTest />
     </MaterialImageServices.Provider>

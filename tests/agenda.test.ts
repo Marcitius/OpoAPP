@@ -166,7 +166,9 @@ test("Dos copias de una cuenta intercambian bloques y una reimportación posteri
     .map((r) => ({ ...structuredClone(r), revision: 2 }));
   mergeRemote(a, change, 2);
   assert.equal(
-    readAgenda(project(a.rows).settings as Settings).entries.filter((e) => e.done).length,
+    readAgenda(project(a.rows).settings as Settings).entries.filter(
+      (e) => e.done,
+    ).length,
     1,
   );
   const active = project(a.rows),
@@ -188,4 +190,37 @@ test("Dos copias de una cuenta intercambian bloques y una reimportación posteri
   assert.equal(back.plans.length, 1);
   assert.equal(back.entries.length, 4);
   assert.ok(back.entries.every((x) => !x.done && x.planId === "new-plan"));
+});
+
+import {
+  monthGrid,
+  shiftDay,
+  shiftMonth,
+  weekdayIndex,
+} from "../lib/agenda/calendar";
+import { agendaImportPrompt } from "../lib/agenda/model";
+test("Calendario civil: lunes primero, febrero bisiesto y cruce de mes, año y cambios de hora", () => {
+  const feb = monthGrid("2028-02-14");
+  assert.equal(feb[0], null);
+  assert.equal(feb[1], "2028-02-01");
+  assert.equal(feb.filter(Boolean).length, 29);
+  assert.equal(feb.length % 7, 0);
+  assert.equal(shiftMonth("2028-01-31", 1), "2028-02-29");
+  assert.equal(shiftMonth("2027-01-31", 1), "2027-02-28");
+  assert.equal(shiftMonth("2027-01-01", -1), "2026-12-01");
+  assert.equal(shiftDay("2026-12-31", 1), "2027-01-01");
+  assert.equal(weekdayIndex("2026-12-07"), 0);
+  assert.equal(shiftDay("2026-03-28", 2), "2026-03-30");
+  assert.equal(shiftDay("2026-10-24", 2), "2026-10-26");
+});
+test("ChatGPT recibe una fecha de referencia y el bloque JSON se interpreta igual que el archivo anterior", () => {
+  const prompt = agendaImportPrompt("2026-12-03");
+  assert.match(prompt, /único bloque de código Markdown etiquetado json/);
+  assert.match(prompt, /2026-12-03/);
+  assert.match(prompt, /dias\[\]\.fecha/);
+  const plain = JSON.stringify(sample);
+  assert.deepEqual(
+    parseAgenda(" \`\`\`json\r\n" + plain + "\r\n\`\`\` "),
+    parseAgenda(plain),
+  );
 });

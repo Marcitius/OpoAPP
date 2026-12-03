@@ -41,7 +41,7 @@ export default function BlockEditor({
       title={onRemove ? "Editar bloque" : "Añadir bloque"}
       onClose={onClose}
       dismissible={!busy}
-      className="ag-sheet"
+      className="ag-sheet ag-block-editor"
     >
       <form
         onSubmit={(e) => {

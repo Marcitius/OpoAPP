@@ -1,6 +1,10 @@
 import { useRef, useState } from "react";
 import BottomSheet from "../sheets/BottomSheet";
-import { importPrompt, parseAgenda, type Draft } from "../../lib/agenda/model";
+import {
+  agendaImportPrompt,
+  parseAgenda,
+  type Draft,
+} from "../../lib/agenda/model";
 import DaySchedule from "./DaySchedule";
 export default function AgendaImport({
   onClose,
@@ -17,6 +21,7 @@ export default function AgendaImport({
     [error, setError] = useState(""),
     [copied, setCopied] = useState(false),
     [fallback, setFallback] = useState(false);
+  const importPrompt = agendaImportPrompt();
   const file = useRef<HTMLInputElement>(null);
   function preview(s: string) {
     try {
@@ -80,7 +85,8 @@ export default function AgendaImport({
         <>
           <p className="ag-help">
             Si ya tienes un plan en ChatGPT, copia estas instrucciones en esa
-            conversación. Después pega aquí su respuesta o abre el archivo JSON.
+            conversación. Copia el bloque de código JSON que te devuelva y
+            pégalo aquí, o abre su archivo JSON.
           </p>
           <button
             type="button"
@@ -114,7 +120,7 @@ export default function AgendaImport({
                 setRaw(e.target.value);
                 setError("");
               }}
-              placeholder="Pega la respuesta de ChatGPT…"
+              placeholder="Pega el bloque JSON de ChatGPT…"
             />
           </label>
           <input

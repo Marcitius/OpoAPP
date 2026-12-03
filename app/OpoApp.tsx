@@ -174,7 +174,6 @@ const GlobalCardSearch = lazy(
 );
 import ReviewStartPage from "../components/review/ReviewStartPage";
 import Icon from "../components/shared/Icon";
-import useAppViewport from "../components/shared/useAppViewport";
 import StudySession, {
   type StudyEntry,
 } from "../components/study/StudySession";
@@ -235,7 +234,6 @@ import DailyReport from "../components/progress/DailyReport";
 import SavedSessions from "../components/review/SavedSessions";
 import BottomSheet from "../components/sheets/BottomSheet";
 export default function OpoApp() {
-  useAppViewport();
   const engine = useEngine();
   const stateRef = useRef<AppState | null>(null);
   useStableOverlaySurfaces();

@@ -1,0 +1,97 @@
+/* A sheet has one scrollable body. Its title and the page underneath stay put. */
+@media (any-pointer: coarse) {
+  html.opogc-surface-locked {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  body {
+    touch-action: pan-x pan-y pinch-zoom;
+  }
+  .sheet-backdrop {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  .sheet-content {
+    overscroll-behavior-y: contain;
+    scroll-padding-block: 12px;
+  }
+  /* Small controls trigger automatic zoom on iOS. Preserve zoom by gesture. */
+  html
+    :is(
+      input:not([type]),
+      input[type="text"],
+      input[type="email"],
+      input[type="url"],
+      input[type="tel"],
+      input[type="password"],
+      input[type="search"],
+      input[type="number"],
+      input[type="date"],
+      input[type="time"],
+      textarea,
+      select
+    ) {
+    font-size: max(16px, 1em) !important;
+  }
+  [contenteditable="true"].tiptap {
+    font-size: max(16px, 1rem);
+  }
+}
+@media (max-width: 699px) {
+  .ux-sheet.ag-block-editor {
+    height: var(--visual-height);
+    max-height: var(--visual-height);
+    max-width: 100%;
+    margin: 0;
+    border-radius: 0;
+    animation: none;
+  }
+  .ag-block-editor .sheet-header {
+    padding-top: calc(14px + env(safe-area-inset-top));
+  }
+  .ag-block-editor .sheet-drag-area {
+    display: none;
+  }
+  .ag-block-editor .sheet-content {
+    flex: 1;
+  }
+}
+@media (min-width: 700px) and (any-pointer: coarse) {
+  .sheet-backdrop:has(.ag-block-editor) {
+    align-items: flex-start;
+    padding-top: max(12px, env(safe-area-inset-top));
+  }
+  .ux-sheet.ag-block-editor {
+    margin: 0 12px;
+    height: min(
+      680px,
+      calc(var(--visual-height) - 24px - env(safe-area-inset-top))
+    );
+    max-height: calc(var(--visual-height) - 24px - env(safe-area-inset-top));
+    animation: none;
+  }
+  .ag-block-editor .sheet-content {
+    flex: 1;
+  }
+}
+html[data-soft-keyboard] body:not(.opogc-surface-locked) {
+  padding-bottom: var(--keyboard-inset, 0px);
+}
+html[data-soft-keyboard] .ux-bottom-nav {
+  visibility: hidden;
+}
+html[data-soft-keyboard] .sheet-content {
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+html[data-soft-keyboard] .settings-screen,
+html[data-soft-keyboard] .account-overlay,
+html[data-soft-keyboard] .modal-backdrop {
+  top: var(--visual-offset) !important;
+  bottom: auto !important;
+  height: var(--visual-height) !important;
+  max-height: var(--visual-height);
+}
+html[data-soft-keyboard] .account-card,
+html[data-soft-keyboard] .modal {
+  max-height: calc(var(--visual-height) - 24px);
+}

@@ -1,3 +1,4 @@
+import {AppViewport} from "../components/shared/useAppViewport";
 import type { Metadata, Viewport } from "next";
 import AppearanceMonitor from "../components/navigation/AppearanceMonitor";
 import { firstPaint } from "../components/navigation/appearance";
@@ -12,6 +13,7 @@ import "./table-cards.css";
 import "./study-tools.css";
 import "./card-context.css";
 import "./appearance.css";
+import "./keyboard.css";
 export const metadata: Metadata = {
   title: "OpoGC",
   description: "Organiza, estudia y repasa tu oposición",
@@ -36,6 +38,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         {children}
+        <AppViewport />
         <AppearanceMonitor />
         <PwaManager />
       </body>

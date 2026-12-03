@@ -1,6 +1,9 @@
-OpoGC v15.11 — Agenda. Parche para un proyecto que ya está en v15.10.
-1. Descomprime el ZIP en tu ordenador.
-2. Abre actualizar/ y copia TODO SU CONTENIDO a la raíz del proyecto existente (la carpeta de package.json). Combina directorios y reemplaza los archivos coincidentes. No elimines archivos de la versión anterior ni subas solamente el ZIP.
-3. Sube esos cambios a la rama con la que despliegas OpoGC y usa el despliegue habitual. En Cloudflare Pages conserva npm run build y el directorio de salida out.
-4. Al terminar el despliegue, abre OpoGC y acepta la actualización de la PWA cuando aparezca. No borres la aplicación ni sus datos. No hay que ejecutar SQL ni cambiar Supabase.
-5. En Hoy → Agenda elige Crear un plan o Importar desde ChatGPT. En la importación puedes pegar texto JSON o elegir un archivo. El ejemplo opcional está en docs/ejemplos/Agenda-2-al-6-diciembre.json dentro de actualizar/. No importes el ZIP en la aplicación.
+OpoGC v15.11.1 — Calendario y teclado móvil
+Parche de código para v15.11 (Agenda). Si estás en v15.10, instala primero el parche v15.11.
+1. Descomprime este ZIP en tu ordenador.
+2. Entra en actualizar/ y copia su CONTENIDO a la raíz del proyecto que ya tienes (donde está package.json). Combina directorios y sustituye los archivos coincidentes. No reemplaces el proyecto completo por la carpeta del parche.
+3. Sube esos cambios a la rama con la que despliegas OpoGC. Mantén la configuración de despliegue actual (en Cloudflare Pages: npm run build, salida out).
+4. Tras el despliegue, abre la PWA y acepta la actualización cuando aparezca. No borres la aplicación ni sus datos, ni importes este ZIP como si fuese una agenda.
+5. Hoy → Agenda → toca la fecha. Elige un día, con o sin bloques. El punto indica que hay bloques de tu plan. En Añadir bloque ya estará puesta esa fecha.
+6. Importar desde ChatGPT: copia las instrucciones en tu conversación y pega el bloque JSON de la respuesta en la agenda.
+No hay que ejecutar SQL, modificar claves ni volver a importar tus planes anteriores.

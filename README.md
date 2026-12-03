@@ -1,12 +1,12 @@
-# OpoGC v15.11 — Agenda
+# OpoGC v15.11.1 — Calendario y teclado móvil
 
-En **Hoy → Agenda** puedes consultar el siguiente bloque pendiente del día y abrir tu horario. También está en **Más → Agenda**. Elige un día en el selector, toca un círculo para marcar el bloque o toca su título para editarlo. El contador al pie incluye todos los días del plan.
+En **Hoy → Agenda**, toca la fecha para desplegar el mes. Los días con bloques tienen un punto. Toca cualquier fecha, aunque esté vacía, y **Añadir bloque** usará ese día. Puedes avanzar o retroceder por meses y pulsar **Ir a hoy**. El progreso al pie sigue contando los bloques del plan completo.
 
-- **A mano:** pulsa **Crear un plan → Añadir bloque**. Puedes cambiar la fecha o las horas de cualquier bloque; se colocará en su nueva posición.
-- **Desde ChatGPT:** pulsa **Importar desde ChatGPT → Copiar instrucciones para ChatGPT**. Pega la respuesta o abre su archivo JSON. Puedes recorrer los días en la vista previa antes de guardar. Si ya hay un plan, encontrarás la importación en **•••**.
-- **Actualizar desde v15.10:** sigue `COMIENZA-AQUI.txt`. No hay cambios de esquema ni es necesario reinstalar la PWA. El fichero de ejemplo de la grabación es opcional; la actualización no añade planes a tu cuenta.
+En **Importar desde ChatGPT → Copiar instrucciones para ChatGPT**, el prompt pide un único bloque de código `json` con fechas de calendario (AAAA-MM-DD). Pega el contenido copiado o el bloque completo con las comillas invertidas. Los archivos JSON y planes de v15.11 siguen siendo válidos.
 
-Más detalles de formato, progreso e informe: [Guía de la agenda](docs/AGENDA-V15.11.md).
+En móvil, **Añadir bloque** conserva el encabezado y desplaza el formulario por dentro. Cuando aparece el teclado, OpoGC utiliza el espacio visible para mostrar el campo activo o la línea de edición en Material y en tarjetas. Abrir la pantalla no enfoca un campo de texto. En un iPad con teclado físico, tocar un campo no reduce la pantalla.
+
+**Actualizar desde v15.11:** copia el contenido de `actualizar/` a la raíz del proyecto y despliega con la configuración habitual. No se modifica la base de datos. Consulta `COMIENZA-AQUI.txt` y la [guía de agenda](docs/AGENDA-V15.11.md).
 
 ## Novedades anteriores · OpoGC v15.10 — Aprender sin nota
 

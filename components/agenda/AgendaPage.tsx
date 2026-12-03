@@ -47,10 +47,7 @@ export default function AgendaPage({
     plans.find((x) => x.id === pickPlan(plans, entries, today));
   const rows = entries.filter((b) => b.planId === p?.id),
     dates = [...new Set(rows.map((b) => b.date))];
-  if (!dates.length) dates.push(today);
-  const day = dates.includes(date)
-    ? date
-    : (dates.find((x) => x >= today) ?? dates[dates.length - 1]);
+  const day = date || dates.find((x) => x >= today) || dates.at(-1) || today;
   function choose(k: string) {
     select(k);
     setDate("");
@@ -136,7 +133,10 @@ export default function AgendaPage({
             entries={rows}
             day={day}
             dates={dates}
-            onDay={setDate}
+            onDay={(d) => {
+              select(p.id);
+              setDate(d);
+            }}
             busy={busy}
             onEdit={(b) => {
               setDraft(b);

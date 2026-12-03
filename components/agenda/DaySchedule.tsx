@@ -1,3 +1,4 @@
+import DayCalendar from "./DayCalendar";
 import {
   dayName,
   dayTotal,
@@ -26,17 +27,7 @@ export default function DaySchedule({
     done = entries.filter((b) => "done" in b && b.done).length;
   return (
     <section className="ag-card" aria-label="Horario del día">
-      <label className="ag-day-picker">
-        <span className="ag-sr">Día del plan</span>
-        <select value={day} onChange={(e) => onDay(e.target.value)}>
-          {dates.map((d) => (
-            <option key={d} value={d}>
-              {dayName(d, true)}
-            </option>
-          ))}
-        </select>
-        <span aria-hidden="true">⌄</span>
-      </label>
+      <DayCalendar value={day} dates={dates} onChange={onDay} />
       <div className="ag-day-head">
         <h3>{dayName(day)}</h3>
         <span>{dayTotal(rows)}</span>
@@ -93,7 +84,9 @@ export default function DaySchedule({
       </ol>
       {!rows.length && (
         <p className="ag-empty-day">
-          Tienes este día libre. Añade tu primer bloque cuando quieras.
+          {onEdit
+            ? "Tienes este día libre. Añade un bloque para esta fecha."
+            : "No hay bloques previstos para esta fecha."}
         </p>
       )}
       <footer className="ag-count">

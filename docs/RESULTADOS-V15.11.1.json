@@ -1,0 +1,35 @@
+{
+  "version": "15.11.1",
+  "base": "15.11.0",
+  "typecheck": "OK",
+  "buildNextExport": "OK",
+  "pruebasLogica": {
+    "tests": 220,
+    "pass": 220,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "interfaz": {
+    "Chromium": {
+      "casosDistintos": 48,
+      "aprobados": 48,
+      "detalle": "47 casos de agenda, teclado, cursor de Material y flujos responsive; 2 ejecuciones finales: caso adicional de búsqueda y repetición del caso de calendario."
+    },
+    "WebKit": {
+      "casos": 17,
+      "aprobados": 17,
+      "detalle": "Agenda y teclado; misma aplicación, con pantallas y cambios de espacio visible simulados."
+    }
+  },
+  "cobertura": [
+    "Vista de mes, semana de lunes a domingo, año bisiesto y cruce de año",
+    "Selección de día vacío y creación de bloque para la fecha elegida; marcas existentes conservadas",
+    "JSON antiguo y delimitado, vista previa, cancelar y volver a importar",
+    "Formulario sin foco editable al abrir, hoja estable, desplazamiento interior y sin mover la página",
+    "Campos de agenda, búsqueda de Biblioteca, cursor de Material y edición en pantalla reducida",
+    "Simulación de reducción del viewport visual con offset y de reducción de toda la ventana, teclado físico",
+    "Navegación en móvil, iPad en ambas orientaciones y escritorio; sesiones y PWA en las pruebas de regresión"
+  ],
+  "limites": "Chromium y WebKit headless en Linux. El teclado del sistema se simula; no se ha probado en iPhone/iPad físico ni se ha desplegado en producción."
+}
